@@ -1,0 +1,5 @@
+[build]
+  publish = "."
+  command = "sed -i \"s/__FIREBASE_API_KEY__/$FIREBASE_API_KEY/g; s/__FIREBASE_SENDER_ID__/$FIREBASE_SENDER_ID/g; s/__FIREBASE_APP_ID__/$FIREBASE_APP_ID/g\" index.html"
+[build.environment]
+  NODE_VERSION = "18"
