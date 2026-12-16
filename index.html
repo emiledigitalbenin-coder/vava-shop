@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaVa - Habits, Lait Caillé, Assurance, Billets d'Avion</title>
+<meta name="description" content="VaVa à Cotonou : Habits, Lait Caillé, Assurance, Billets d'Avion. WhatsApp 0167370443">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#be185d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VaVa">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+<style>
+body{font-family:Arial;margin:0;background:#fff5f8;padding:10px}
+.header{background:linear-gradient(135deg,#ec4899,#be185d);color:white;padding:0 0 20px 0;text-align:center;border-radius:20px;overflow:hidden}
+.header img{width:100%;height:230px;object-fit:cover;display:block}
+.header-content{padding:15px 10px 0 10px}
+.logo{font-size:42px;font-weight:900;letter-spacing:2px;margin:5px 0}
+.logo span{color:#fde68a}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0;position:sticky;top:5px;z-index:100}
+.nav button{background:white;color:#be185d;padding:10px 14px;border-radius:20px;border:none;cursor:pointer;font-weight:bold;font-size:14px;box-shadow:0 2px 8px #ddd}
+.nav button.active{background:#f59e0b;color:white}
+.card{background:white;padding:15px;margin:12px 0;border-radius:18px;box-shadow:0 2px 12px #fbcfe8;overflow:hidden}
+.card img{width:100%;border-radius:14px;height:240px;object-fit:cover;display:block;background:#eee}
+.btn{background:#16a34a;color:white;padding:14px;display:block;text-align:center;text-decoration:none;border-radius:12px;font-weight:bold;margin-top:10px;font-size:16px;border:none;width:100%;cursor:pointer}
+.btn-pink{background:#ec4899;color:white;padding:14px;display:block;text-align:center;border-radius:12px;font-weight:bold;margin-top:10px;font-size:16px;border:none;width:100%;cursor:pointer}
+.btn-photo{background:#f59e0b;color:white;padding:12px;display:block;text-align:center;border-radius:10px;margin:5px 0;cursor:pointer;font-weight:bold}
+.btn-red{background:#ef4444;color:white;padding:8px;border:none;border-radius:8px;cursor:pointer;width:100%;margin-top:5px}
+.btn-edit{background:#2563eb;color:white;padding:10px;border:none;border-radius:8px;cursor:pointer;width:100%;margin-top:5px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;box-sizing:border-box}
+.section{display:none}
+.section.active{display:block}
+.badge-ok{background:#dcfce7;color:#166534;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge-no{background:#fee2e2;color:#991b1b;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.resa-item{background:#fdf2f8;border:1px solid #fbcfe8;padding:10px;border-radius:10px;margin-bottom:8px;font-size:13px}
+#patronLogin{display:none}
+#patronSection{display:none}
+#previewPhoto{width:100%;height:160px;object-fit:cover;border-radius:12px;display:none;margin-top:5px}
+.prix{color:#be185d;font-size:22px;font-weight:900;margin:5px 0}
+.prix-convert{font-size:12px;color:#475569;background:#fdf2f8;padding:8px;border-radius:8px;margin-top:5px;line-height:1.6}
+.patron-box{border:2px solid #be185d;border-radius:15px;padding:12px;margin:12px 0;background:#fff}
+.footer{background:#1e293b;color:white;padding:25px 15px;border-radius:20px;margin:15px 0;text-align:center}
+.footer a{color:white;padding:12px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:4px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <img id="vavaPhoto" src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800">
+  <div class="header-content">
+    <div class="logo" id="vavaNomAffiche">Va<span>Va</span> 🛍️</div>
+    <p id="vavaSloganAffiche">Tout ce qu'il te faut, en un seul endroit</p>
+    <p id="vavaWhatsAffiche">📞 WhatsApp : 0167370443</p>
+    <button onclick="afficherLogin()" style="background:white;color:#be185d;padding:8px 15px;border-radius:20px;border:none;cursor:pointer;font-weight:bold;">🔐 Espace Patron VaVa</button>
+  </div>
+</div>
+
+<div class="nav">
+  <button id="nav-accueil" class="active" onclick="voirSection('accueil')">🏠 Accueil</button>
+  <button id="nav-habits" onclick="voirSection('habits')">👗 Habits</button>
+  <button id="nav-lait" onclick="voirSection('lait')">🥛 Lait Caillé</button>
+  <button id="nav-assurance" onclick="voirSection('assurance')">🛡️ Assurance</button>
+  <button id="nav-billet" onclick="voirSection('billet')">✈️ Billets</button>
+</div>
+
+<div id="patronLogin" class="card" style="border:3px solid #be185d;">
+  <h3>🔐 Espace Patron VaVa</h3>
+  <label>Ton Gmail</label><input id="inputEmail" type="email" placeholder="ex: vava@gmail.com">
+  <label>Mot de passe</label><input id="inputMdp" type="password" placeholder="Mot de passe">
+  <button class="btn-pink" onclick="verifierMdp()">Entrer</button>
+  <p id="erreurMdp" style="color:red;display:none;">Gmail ou mot de passe incorrect</p>
+  <button onclick="motDePasseOublie()" style="background:none;border:none;color:#be185d;text-decoration:underline;cursor:pointer;font-size:13px;width:100%;padding:8px;">🔓 Mot de passe oublié ?</button>
+</div>
+
+<div id="sec-accueil" class="section active">
+  <div class="card" style="text-align:center;"><h2 id="accueilTitre">Bienvenue chez VaVa 💖</h2><p id="accueilSousTitre">Tu veux quoi aujourd'hui ?</p></div>
+  <div class="card" onclick="voirSection('habits')" style="cursor:pointer;"><h3>👗 Habits</h3><p id="accueilHabitsTexte">Robes, Boubous, Pagnes, Ensembles - Nouveautés chaque semaine</p><button class="btn-pink">Voir les Habits →</button></div>
+  <div class="card" onclick="voirSection('lait')" style="cursor:pointer;"><h3>🥛 Lait Caillé</h3><p id="accueilLaitDispo">Fait maison, frais du jour</p><button class="btn" style="background:#f59e0b;">Commander Lait Caillé →</button></div>
+  <div class="card" onclick="voirSection('assurance')" style="cursor:pointer;"><h3>🛡️ Assurance</h3><p id="accueilAssTexte">Santé, Voiture, Voyage, Moto - Protège-toi et ta famille</p><button class="btn" style="background:#0f766e;">Demander un devis →</button></div>
+  <div class="card" onclick="voirSection('billet')" style="cursor:pointer;"><h3>✈️ Billets d'Avion</h3><p id="accueilBilletTexte">Cotonou → Lagos, Abidjan, Paris, Dakar... On s'occupe de tout</p><button class="btn" style="background:#2563eb;">Réserver un Billet →</button></div>
+  <div class="card"><h3>⭐ Avis VaVa</h3><p id="moyenneAvis" style="font-weight:bold;color:#be185d;">Aucun avis pour le moment</p><div id="listeAvis"></div><hr><h3>✍️ Laisse ton avis</h3><input id="avisNom" placeholder="Ton nom"><select id="avisEtoiles"><option value="5">⭐⭐⭐⭐⭐ - Excellent</option><option value="4">⭐⭐⭐⭐ - Très bien</option><option value="3">⭐⭐⭐ - Bien</option><option value="2">⭐⭐ - Pas trop</option><option value="1">⭐ - Mauvais</option></select><textarea id="avisTexte" placeholder="Raconte ton expérience VaVa..."></textarea><button class="btn-pink" onclick="ajouterAvis()">⭐ Publier mon avis</button></div>
+</div>
+
+<div id="sec-habits" class="section">
+  <div class="card"><h2>👗 Habits VaVa</h2><p id="habitsDescAffiche">Nouveautés - Si tu aimes, commande vite, ça part vite !</p></div>
+  <div id="listeHabits"></div>
+</div>
+
+<div id="sec-lait" class="section">
+  <div class="card"><h2>🥛 Lait Caillé VaVa</h2><p id="laitStatut">Fait maison, frais du jour</p><div id="listeLait"></div>
+  <hr><h3>🥛 Commander du Lait Caillé</h3>
+  <label>Ton nom</label><input id="laitNom" placeholder="Ex: Aïcha">
+  <label>Ton numéro</label><input id="laitTel" placeholder="01 67 37 04 43">
+  <label>Combien de pots ?</label><select id="laitQuantite"><option value="1">1 pot</option><option value="2">2 pots</option><option value="3">3 pots</option><option value="5">5 pots</option><option value="10">10 pots - Pour une fête</option></select>
+  <label>Taille</label><select id="laitTaille"></select>
+  <label>Livraison / Retrait</label><select id="laitLivraison"><option value="Retrait chez VaVa">Retrait chez VaVa</option><option value="Livraison Akpakpa">Livraison Akpakpa</option><option value="Livraison Cotonou">Livraison Cotonou</option></select>
+  <button class="btn" style="background:#f59e0b;" onclick="commanderLait()">🥛 COMMANDER SUR WHATSAPP</button>
+  </div>
+</div>
+
+<div id="sec-assurance" class="section">
+  <div class="card"><h2>🛡️ Assurance VaVa</h2><p id="assuranceDescAffiche">Protège-toi, protège ta famille, protège ta voiture. On t'explique tout, sans stress.</p></div>
+  <div id="listeAssurance"></div>
+  <div class="card"><h3>📋 Demander un devis Assurance</h3>
+  <label>Ton nom</label><input id="assNom" placeholder="Ton nom">
+  <label>Ton numéro</label><input id="assTel" placeholder="01 67 37 04 43">
+  <label>Quelle assurance ?</label><select id="assType"></select>
+  <label>Ton message</label><textarea id="assMessage" placeholder="Ex: Je veux assurer ma voiture..."></textarea>
+  <button class="btn" style="background:#0f766e;" onclick="demanderAssurance()">🛡️ DEMANDER MON DEVIS SUR WHATSAPP</button>
+  </div>
+</div>
+
+<div id="sec-billet" class="section">
+  <div class="card"><h2>✈️ Billets d'Avion VaVa</h2><p id="billetDescAffiche">Dis-nous où tu veux aller, on te trouve le meilleur prix.</p>
+  <label>De où ?</label><select id="billetDe"></select>
+  <label>Vers où ?</label><select id="billetVers"></select>
+  <label>Ton nom</label><input id="billetNom" placeholder="Ton nom complet comme sur passeport">
+  <label>Ton numéro</label><input id="billetTel" placeholder="01 67 37 04 43">
+  <label>Date aller</label><input id="billetAller" type="date">
+  <label>Date retour</label><input id="billetRetour" type="date">
+  <label>Personnes</label><select id="billetPersonnes"><option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="Famille">Famille</option></select>
+  <button class="btn" style="background:#2563eb;" onclick="demanderBillet()">✈️ VÉRIFIER LE PRIX SUR WHATSAPP</button>
+  </div>
+  <div class="card"><h3>✈️ Destinations populaires</h3><div id="listeDestinations"></div></div>
+</div>
+
+<div class="footer">
+  <h2 style="margin:0;">💖 Suis VaVa partout</h2>
+  <p id="footerSlogan" style="opacity:0.8;font-size:14px;">Tout ce qu'il te faut, en un seul endroit</p>
+  <div id="reseauxVaVa" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:15px;"></div>
+  <p style="font-size:12px;opacity:0.6;margin-top:20px;">© VaVa - Cotonou, Bénin<br>WhatsApp : <span id="footerWhats">0167370443</span></p>
+  <button onclick="installerAppVaVa()" style="background:#ec4899;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;margin-top:10px;cursor:pointer;">📲 Installer l'application VaVa</button>
+  <p style="font-size:11px;opacity:0.5;">Sur iPhone, utilise Safari : Partager ⬆️ > Ajouter à l'écran d'accueil</p>
+</div>
+
+<div id="patronSection">
+  <div class="header" style="background:#1e293b;padding:20px;"><h1>Espace Patron VaVa</h1><p id="patronEmailAffiche" style="font-size:13px;opacity:0.9;"></p><button onclick="deconnexionPatron()" style="background:#ef4444;color:white;padding:8px 15px;border-radius:20px;border:none;cursor:pointer;">Déconnexion</button> <button onclick="fermerPatron()" style="background:white;color:black;padding:8px 15px;border-radius:20px;border:none;cursor:pointer;">Fermer</button></div>
+  <div class="card"><h3>📊 Aujourd'hui chez VaVa</h3><p>Habits : <b id="countHabits">0</b> | Commandes Lait : <b id="countLait">0</b> | Demandes Assurance : <b id="countAss">0</b> | Demandes Billets : <b id="countBillet">0</b></p></div>
+
+  <div class="patron-box"><h3>✏️ 0. Modifier TOUT le site VaVa</h3><p style="font-size:13px;">Change ici, tous les clients voient en 2 secondes.</p>
+    <label>Nom de ta marque</label><input id="editNom" value="VaVa">
+    <label>Slogan</label><input id="editSlogan" value="Tout ce qu'il te faut, en un seul endroit">
+    <label>WhatsApp affiché</label><input id="editWhatsAppAffiche" value="0167370443">
+    <label>WhatsApp pour les commandes (ex: 229167370443)</label><input id="editWhatsAppLien" value="229167370443">
+    <label>Titre accueil</label><input id="editAccueilTitre" value="Bienvenue chez VaVa 💖">
+    <label>Texte Habits accueil</label><input id="editAccueilHabits" value="Robes, Boubous, Pagnes, Ensembles - Nouveautés chaque semaine">
+    <label>Texte Assurance accueil</label><input id="editAccueilAss" value="Santé, Voiture, Voyage, Moto - Protège-toi et ta famille">
+    <label>Texte Billets accueil</label><input id="editAccueilBillet" value="Cotonou → Lagos, Abidjan, Paris, Dakar... On s'occupe de tout">
+    <label>Description page Habits</label><textarea id="editHabitsDesc">Nouveautés - Si tu aimes, commande vite, ça part vite !</textarea>
+    <label>Description page Assurance</label><textarea id="editAssuranceDesc">Protège-toi, protège ta famille, protège ta voiture. On t'explique tout, sans stress.</textarea>
+    <label>Description page Billets</label><textarea id="editBilletDesc">Dis-nous où tu veux aller, on te trouve le meilleur prix.</textarea>
+    <label>Photo d'accueil</label><img id="previewVavaActuelle" style="width:100%;height:150px;object-fit:cover;border-radius:12px;"><label class="btn-photo" for="vavaPhotoFile">📸 Changer photo d'accueil - Galerie</label><input type="file" id="vavaPhotoFile" accept="image/*" style="display:none;" onchange="changerPhotoVava(this)"><input id="editPhotoLien" placeholder="Ou colle un lien photo">
+    <h3 style="margin-top:20px;">📱 Tes réseaux sociaux</h3>
+    <p style="font-size:13px;">Colle juste le lien de ta page. Si tu n'as pas un réseau, laisse vide, le bouton ne va pas s'afficher.</p>
+    <label>📘 Lien Facebook</label><input id="editFacebook" placeholder="https://facebook.com/...">
+    <label>📸 Lien Instagram</label><input id="editInstagram" placeholder="https://instagram.com/...">
+    <label>🎵 Lien TikTok</label><input id="editTiktok" placeholder="https://tiktok.com/@...">
+    <label>▶️ Lien YouTube</label><input id="editYoutube" placeholder="https://youtube.com/...">
+    <label>💬 Lien WhatsApp Channel / Groupe</label><input id="editWhatsappChannel" placeholder="https://wa.me/229167370443 ou lien groupe">
+    <label>📞 Numéro pour Appeler directement</label><input id="editTelAppel" placeholder="0167370443">
+    <button class="btn-pink" onclick="sauverToutSite()">✅ ENREGISTRER TOUT LE SITE - Clients voient tout de suite</button>
+  </div>
+
+  <div class="patron-box"><h3>👗 1. Habits</h3>
+    <input id="newHabitNom" placeholder="Nom ex: Robe en pagne"><input id="newHabitPrix" type="number" placeholder="Prix FCFA ex: 8000"><input id="newHabitTaille" placeholder="Tailles ex: S M L XL"><label class="btn-photo" for="newHabitFile">📸 Photo Habit - Galerie</label><input type="file" id="newHabitFile" accept="image/*" style="display:none;" onchange="lirePhotoHabit(this)"><img id="previewPhoto"><input id="newHabitPhoto" placeholder="Ou lien photo"><textarea id="newHabitDesc" placeholder="Description"></textarea><button class="btn-pink" onclick="ajouterHabit()">➕ Ajouter Habit</button>
+    <div id="gestionHabits"></div></div>
+
+  <div class="patron-box"><h3>🥛 2. Lait Caillé - Change le prix des pots ici</h3>
+    <label>Disponible aujourd'hui ?</label><select id="laitDispoSelect"><option value="oui">✅ Oui, disponible aujourd'hui</option><option value="non">❌ Non, pas aujourd'hui</option></select>
+    <label>💰 Prix petit pot</label><input id="laitPetitPrix" type="number" placeholder="500">
+    <label>💰 Prix grand pot</label><input id="laitGrandPrix" type="number" placeholder="1000">
+    <label>💰 Prix grand seau fête</label><input id="laitSeauPrix" type="number" placeholder="5000">
+    <button class="btn" style="background:#f59e0b;" onclick="sauverLaitConfig()">✅ Enregistrer Prix Lait Caillé - Clients voient tout de suite</button>
+    <h4>Commandes Lait reçues</h4><div id="listeCommandesLait"></div>
+    <button class="btn-red" onclick="effacerCommandesLait()">Effacer commandes lait</button></div>
+
+  <div class="patron-box"><h3>🛡️ 3. Assurance</h3>
+    <input id="newAssNom" placeholder="Nom ex: Assurance Santé"><input id="newAssPrix" placeholder="Prix ex: À partir de 5000 FCFA / mois"><label class="btn-photo" for="newAssFile">📸 Photo Assurance</label><input type="file" id="newAssFile" accept="image/*" style="display:none;" onchange="lirePhotoAss(this)"><img id="previewAssPhoto" style="width:100%;height:120px;object-fit:cover;border-radius:12px;display:none;"><input id="newAssPhoto" placeholder="Ou lien photo"><textarea id="newAssDesc" placeholder="Description"></textarea><button class="btn" style="background:#0f766e;" onclick="ajouterAssurance()">➕ Ajouter Assurance</button>
+    <div id="gestionAssurance"></div>
+    <h4>Demandes Assurance</h4><div id="listeDemandesAss"></div></div>
+
+  <div class="patron-box"><h3>✈️ 4. Billets d'Avion</h3>
+    <input id="newDestNom" placeholder="Destination ex: Cotonou → Lagos"><input id="newDestPrix" placeholder="Prix ex: À partir de 85000 FCFA"><button class="btn" style="background:#2563eb;" onclick="ajouterDestination()">➕ Ajouter Destination</button>
+    <div id="gestionDestinations"></div>
+    <h4>Demandes Billets</h4><div id="listeDemandesBillet"></div></div>
+
+  <div class="card"><h3>💾 Sauvegarde</h3><button class="btn" style="background:#7c3aed;" onclick="exporterSauvegarde()">💾 Télécharger ma sauvegarde VaVa</button></div>
+</div>
+
+<div id="installVaVa" style="display:none;position:fixed;bottom:15px;left:10px;right:10px;background:#1e293b;color:white;padding:15px;border-radius:18px;z-index:9999;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.3);">
+  <b>📱 Installe l'application VaVa 💖</b><br>
+  <span style="font-size:13px;opacity:0.8;">Plus rapide, sur ton écran d'accueil, comme WhatsApp</span><br>
+  <button onclick="installerAppVaVa()" style="background:#ec4899;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;margin-top:10px;width:100%;cursor:pointer;">📲 INSTALLER VAVA MAINTENANT</button>
+  <button onclick="fermerInstall()" style="background:none;border:none;color:white;opacity:0.6;margin-top:5px;cursor:pointer;font-size:12px;">Pas maintenant</button>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "__FIREBASE_API_KEY__",
+  authDomain: "vava-shop.firebaseapp.com",
+  databaseURL: "https://vava-shop-default-rtdb.firebaseio.com",
+  projectId: "vava-shop",
+  storageBucket: "vava-shop.appspot.com",
+  messagingSenderId: "__FIREBASE_SENDER_ID__",
+  appId: "__FIREBASE_APP_ID__"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+function voirSection(nom){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+nom).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('nav-'+nom).classList.add('active');
+  window.scrollTo(0,0);
+}
+function urlAvecVersion(url, version){
+  if(!url) return url;
+  if(url.startsWith("data:")) return url;
+  let sep = url.includes("?") ? "&" : "?";
+  return url + sep + "v=" + (version || Date.now());
+}
+function convertirPrix(prix){
+  let euro = (prix/655).toFixed(0);
+  let dollar = (prix/600).toFixed(0);
+  let naira = Math.round(prix/0.38).toLocaleString('fr-FR');
+  return `≈ ${naira} ₦ | ≈ ${euro} € | ≈ ${dollar} $`;
+}
+
+let site = {
+  nom:"VaVa", slogan:"Tout ce qu'il te faut, en un seul endroit",
+  whatsAffiche:"0167370443", whatsLien:"229167370443",
+  facebook:"", instagram:"", tiktok:"", youtube:"", whatsappChannel:"", telAppel:"0167370443",
+  photo:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=800", photoUpdatedAt:0,
+  accueilTitre:"Bienvenue chez VaVa 💖", accueilHabits:"Robes, Boubous, Pagnes, Ensembles - Nouveautés chaque semaine",
+  accueilAss:"Santé, Voiture, Voyage, Moto - Protège-toi et ta famille",
+  accueilBillet:"Cotonou → Lagos, Abidjan, Paris, Dakar... On s'occupe de tout",
+  habitsDesc:"Nouveautés - Si tu aimes, commande vite, ça part vite !",
+  assuranceDesc:"Protège-toi, protège ta famille, protège ta voiture. On t'explique tout, sans stress.",
+  billetDesc:"Dis-nous où tu veux aller, on te trouve le meilleur prix."
+};
+let photoTempHabit = ""; let photoTempAss = "";
+let habits = [
+  {nom:"Robe en Pagne Élégante", prix:12000, taille:"S M L XL", photo:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600", desc:"Pagne wax, très confortable, pour fête et sortie", updatedAt:0},
+  {nom:"Boubou Femme Chic", prix:15000, taille:"M L XL", photo:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600", desc:"Boubou brodé, parfait pour mariage", updatedAt:0}
+];
+let laitConfig = {dispo:"oui", petit:500, grand:1000, seau:5000, updatedAt:0};
+let assurances = [
+  {nom:"Assurance Santé", prix:"À partir de 5000 FCFA / mois", photo:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600", desc:"Consultation, pharmacie, hospitalisation", updatedAt:0},
+  {nom:"Assurance Voiture", prix:"À partir de 15000 FCFA / mois", photo:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600", desc:"Accident, vol, responsabilité civile", updatedAt:0}
+];
+let destinations = [
+  {nom:"Cotonou → Lagos", prix:"À partir de 85000 FCFA"},
+  {nom:"Cotonou → Abidjan", prix:"À partir de 120000 FCFA"},
+  {nom:"Cotonou → Paris", prix:"À partir de 350000 FCFA"}
+];
+let villes = ["Cotonou (COO)","Lagos (LOS)","Abidjan (ABJ)","Lomé (LFW)","Accra (ACC)","Dakar (DSS)","Paris (CDG)","Dubai (DXB)","New York (JFK)"];
+let commandesLait = []; let demandesAss = []; let demandesBillet = []; let avisClients = [];
+
+function sauver(){
+  localStorage.setItem('vava_site', JSON.stringify(site));
+  localStorage.setItem('vava_habits', JSON.stringify(habits));
+  localStorage.setItem('vava_lait', JSON.stringify(laitConfig));
+  localStorage.setItem('vava_assurances', JSON.stringify(assurances));
+  localStorage.setItem('vava_destinations', JSON.stringify(destinations));
+  localStorage.setItem('vava_commandesLait', JSON.stringify(commandesLait));
+  localStorage.setItem('vava_demandesAss', JSON.stringify(demandesAss));
+  localStorage.setItem('vava_demandesBillet', JSON.stringify(demandesBillet));
+  localStorage.setItem('vava_avis', JSON.stringify(avisClients));
+  try{
+    db.ref("site").set(site); db.ref("habits").set(habits); db.ref("laitConfig").set(laitConfig);
+    db.ref("assurances").set(assurances); db.ref("destinations").set(destinations);
+    db.ref("commandesLait").set(commandesLait); db.ref("demandesAss").set(demandesAss);
+    db.ref("demandesBillet").set(demandesBillet); db.ref("avis").set(avisClients);
+  }catch(e){}
+}
+
+function sauverToutSite(){
+  site.nom = document.getElementById('editNom').value || "VaVa";
+  site.slogan = document.getElementById('editSlogan').value;
+  site.whatsAffiche = document.getElementById('editWhatsAppAffiche').value;
+  site.whatsLien = document.getElementById('editWhatsAppLien').value;
+  site.accueilTitre = document.getElementById('editAccueilTitre').value;
+  site.accueilHabits = document.getElementById('editAccueilHabits').value;
+  site.accueilAss = document.getElementById('editAccueilAss').value;
+  site.accueilBillet = document.getElementById('editAccueilBillet').value;
+  site.habitsDesc = document.getElementById('editHabitsDesc').value;
+  site.assuranceDesc = document.getElementById('editAssuranceDesc').value;
+  site.billetDesc = document.getElementById('editBilletDesc').value;
+  site.facebook = document.getElementById('editFacebook').value.trim();
+  site.instagram = document.getElementById('editInstagram').value.trim();
+  site.tiktok = document.getElementById('editTiktok').value.trim();
+  site.youtube = document.getElementById('editYoutube').value.trim();
+  site.whatsappChannel = document.getElementById('editWhatsappChannel').value.trim();
+  site.telAppel = document.getElementById('editTelAppel').value.trim();
+  let lien = document.getElementById('editPhotoLien').value.trim();
+  if(lien){ site.photo = lien; site.photoUpdatedAt = Date.now(); }
+  sauver(); afficher();
+  alert("✅ Site VaVa mis à jour ! Tous les clients voient la nouvelle version en 2 secondes.");
+}
+
+function afficherLogin(){ document.getElementById('patronLogin').style.display="block"; window.scrollTo(0,0); }
+async function verifierMdp(){
+  let email = document.getElementById('inputEmail').value.trim();
+  let mdp = document.getElementById('inputMdp').value.trim();
+  if(!email.endsWith("@gmail.com")){ alert("Utilise ton Gmail"); return; }
+  try{ let u = await auth.signInWithEmailAndPassword(email, mdp); document.getElementById('patronLogin').style.display="none"; document.getElementById('erreurMdp').style.display="none"; document.getElementById('patronSection').style.display="block"; document.getElementById('patronEmailAffiche').innerText="Connectée : "+u.user.email; remplirFormPatron(); afficher(); }catch(e){ document.getElementById('erreurMdp').style.display="block"; }
+}
+function deconnexionPatron(){ auth.signOut(); document.getElementById('patronSection').style.display="none"; }
+async function motDePasseOublie(){ let email=document.getElementById('inputEmail').value.trim(); if(!email) email=prompt("Ton Gmail :"); if(!email) return; try{ await auth.sendPasswordResetEmail(email); alert("Email envoyé à "+email); }catch(e){ alert("Vérifie ton Gmail dans Firebase"); } }
+function fermerPatron(){ document.getElementById('patronSection').style.display="none"; }
+function remplirFormPatron(){
+  document.getElementById('editNom').value=site.nom; document.getElementById('editSlogan').value=site.slogan;
+  document.getElementById('editWhatsAppAffiche').value=site.whatsAffiche; document.getElementById('editWhatsAppLien').value=site.whatsLien;
+  document.getElementById('editAccueilTitre').value=site.accueilTitre; document.getElementById('editAccueilHabits').value=site.accueilHabits;
+  document.getElementById('editAccueilAss').value=site.accueilAss; document.getElementById('editAccueilBillet').value=site.accueilBillet;
+  document.getElementById('editHabitsDesc').value=site.habitsDesc; document.getElementById('editAssuranceDesc').value=site.assuranceDesc; document.getElementById('editBilletDesc').value=site.billetDesc;
+  document.getElementById('editFacebook').value = site.facebook || "";
+  document.getElementById('editInstagram').value = site.instagram || "";
+  document.getElementById('editTiktok').value = site.tiktok || "";
+  document.getElementById('editYoutube').value = site.youtube || "";
+  document.getElementById('editWhatsappChannel').value = site.whatsappChannel || "";
+  document.getElementById('editTelAppel').value = site.telAppel || "";
+  document.getElementById('laitDispoSelect').value=laitConfig.dispo; document.getElementById('laitPetitPrix').value=laitConfig.petit; document.getElementById('laitGrandPrix').value=laitConfig.grand; document.getElementById('laitSeauPrix').value=laitConfig.seau;
+}
+
+function commanderHabit(i){
+  let h = habits[i];
+  let nom = prompt("Ton nom ?"); if(!nom) return;
+  let tel = prompt("Ton numéro WhatsApp ?"); if(!tel) return;
+  let msg = `Bonjour ${site.nom} 🛍️\nJe veux commander :\n👗 ${h.nom}\n💰 Prix : ${h.prix} FCFA\n📏 Taille : ${h.taille}\n👤 Nom : ${nom}\n📞 Tel : ${tel}`;
+  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function lirePhotoHabit(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ photoTempHabit=e.target.result; document.getElementById('previewPhoto').src=photoTempHabit; document.getElementById('previewPhoto').style.display="block"; document.getElementById('newHabitPhoto').value="Photo galerie choisie ✅"; }; r.readAsDataURL(f); }
+function ajouterHabit(){
+  let nom=document.getElementById('newHabitNom').value.trim(); let prix=parseInt(document.getElementById('newHabitPrix').value); let taille=document.getElementById('newHabitTaille').value; let photo=document.getElementById('newHabitPhoto').value; let desc=document.getElementById('newHabitDesc').value;
+  let finale = photoTempHabit ? photoTempHabit : photo;
+  if(!nom||!prix||!finale){ alert("Remplis Nom, Prix et Photo"); return; }
+  habits.push({nom:nom, prix:prix, taille:taille||"S M L XL", photo:finale, desc:desc||"Habit VaVa", updatedAt:Date.now()});
+  sauver(); afficher(); alert("Habit ajouté ! Clients voient tout de suite.");
+  document.getElementById('newHabitNom').value=""; document.getElementById('newHabitPrix').value=""; document.getElementById('newHabitPhoto').value=""; document.getElementById('newHabitDesc').value=""; photoTempHabit=""; document.getElementById('previewPhoto').style.display="none";
+}
+function changerPhotoHabit(input,i){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ habits[i].photo=e.target.result; habits[i].updatedAt=Date.now(); sauver(); afficher(); alert("Photo changée ! Tous voient la nouvelle."); }; r.readAsDataURL(f); }
+function modifierPrixHabit(i){ let nouveau = prompt("Nouveau prix pour "+habits[i].nom+" ?", habits[i].prix); if(!nouveau) return; habits[i].prix=parseInt(nouveau); habits[i].updatedAt=Date.now(); sauver(); afficher(); alert("Prix changé ! Clients voient le nouveau prix."); }
+function supprimerHabit(i){ if(confirm("Supprimer cet habit ?")){ habits.splice(i,1); sauver(); afficher(); } }
+
+function commanderLait(){
+  let nom=document.getElementById('laitNom').value.trim(); let tel=document.getElementById('laitTel').value.trim(); let q=document.getElementById('laitQuantite').value; let taille=document.getElementById('laitTaille').value; let liv=document.getElementById('laitLivraison').value;
+  if(!nom||!tel){ alert("Mets ton nom et ton numéro"); return; }
+  commandesLait.push({nom:nom, tel:tel, quantite:q, taille:taille, livraison:liv, date:new Date().toLocaleString('fr-FR')}); sauver(); afficher();
+  let msg=`Bonjour ${site.nom} 🥛\nJe veux du Lait Caillé :\n👤 Nom : ${nom}\n📞 Tel : ${tel}\n🥛 ${taille}\n🔢 Quantité : ${q}\n🚚 ${liv}`;
+  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function sauverLaitConfig(){ laitConfig.dispo=document.getElementById('laitDispoSelect').value; laitConfig.petit=parseInt(document.getElementById('laitPetitPrix').value)||500; laitConfig.grand=parseInt(document.getElementById('laitGrandPrix').value)||1000; laitConfig.seau=parseInt(document.getElementById('laitSeauPrix').value)||5000; laitConfig.updatedAt=Date.now(); sauver(); afficher(); alert("Prix Lait Caillé mis à jour ! Clients voient le nouveau prix."); }
+function effacerCommandesLait(){ if(confirm("Effacer les commandes lait ?")){ commandesLait=[]; sauver(); afficher(); } }
+
+function lirePhotoAss(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ photoTempAss=e.target.result; document.getElementById('previewAssPhoto').src=photoTempAss; document.getElementById('previewAssPhoto').style.display="block"; document.getElementById('newAssPhoto').value="Photo choisie ✅"; }; r.readAsDataURL(f); }
+function ajouterAssurance(){
+  let nom=document.getElementById('newAssNom').value.trim(); let prix=document.getElementById('newAssPrix').value.trim(); let photo=document.getElementById('newAssPhoto').value; let desc=document.getElementById('newAssDesc').value;
+  let finale = photoTempAss ? photoTempAss : (photo || "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600");
+  if(!nom||!prix){ alert("Mets nom et prix"); return; }
+  assurances.push({nom:nom, prix:prix, photo:finale, desc:desc||"Assurance VaVa", updatedAt:Date.now()}); sauver(); afficher(); alert("Assurance ajoutée ! Clients voient tout de suite.");
+  document.getElementById('newAssNom').value=""; document.getElementById('newAssPrix').value=""; document.getElementById('newAssPhoto').value=""; document.getElementById('newAssDesc').value=""; photoTempAss=""; document.getElementById('previewAssPhoto').style.display="none";
+}
+function supprimerAssurance(i){ if(confirm("Supprimer cette assurance ?")){ assurances.splice(i,1); sauver(); afficher(); } }
+function demanderAssurance(){
+  let nom=document.getElementById('assNom').value.trim(); let tel=document.getElementById('assTel').value.trim(); let type=document.getElementById('assType').value; let msgTxt=document.getElementById('assMessage').value;
+  if(!nom||!tel){ alert("Mets ton nom et ton numéro"); return; }
+  demandesAss.push({nom:nom, tel:tel, type:type, message:msgTxt, date:new Date().toLocaleString('fr-FR')}); sauver(); afficher();
+  let msg=`Bonjour ${site.nom} 🛡️\nJe veux une assurance :\n👤 Nom : ${nom}\n📞 Tel : ${tel}\n🛡️ Type : ${type}\n💬 ${msgTxt}`;
+  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function ajouterDestination(){ let nom=document.getElementById('newDestNom').value.trim(); let prix=document.getElementById('newDestPrix').value.trim(); if(!nom||!prix){ alert("Mets destination et prix"); return; } destinations.push({nom:nom, prix:prix}); sauver(); afficher(); alert("Destination ajoutée ! Clients voient tout de suite."); document.getElementById('newDestNom').value=""; document.getElementById('newDestPrix').value=""; }
+function supprimerDestination(i){ destinations.splice(i,1); sauver(); afficher(); }
+function demanderBillet(){
+  let de=document.getElementById('billetDe').value; let vers=document.getElementById('billetVers').value; let nom=document.getElementById('billetNom').value.trim(); let tel=document.getElementById('billetTel').value.trim(); let aller=document.getElementById('billetAller').value; let retour=document.getElementById('billetRetour').value; let pers=document.getElementById('billetPersonnes').value;
+  if(!nom||!tel||!aller){ alert("Mets ton nom, ton numéro et ta date aller"); return; }
+  demandesBillet.push({de:de, vers:vers, nom:nom, tel:tel, aller:aller, retour:retour, personnes:pers, date:new Date().toLocaleString('fr-FR')}); sauver(); afficher();
+  let msg=`Bonjour ${site.nom} ✈️\nJe veux un billet :\n✈️ ${de} → ${vers}\n👤 Nom : ${nom}\n📞 Tel : ${tel}\n📅 Aller : ${aller}\n📅 Retour : ${retour}\n👨‍👩‍👧 Personnes : ${pers}`;
+  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function ajouterAvis(){ let nom=document.getElementById('avisNom').value.trim(); let etoiles=parseInt(document.getElementById('avisEtoiles').value); let texte=document.getElementById('avisTexte').value.trim(); if(!nom||!texte){ alert("Mets ton nom et ton avis"); return; } avisClients.push({nom:nom, etoiles:etoiles, texte:texte, date:new Date().toLocaleDateString('fr-FR')}); sauver(); afficher(); document.getElementById('avisNom').value=""; document.getElementById('avisTexte').value=""; alert("Merci !"); }
+function changerPhotoVava(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ site.photo=e.target.result; site.photoUpdatedAt=Date.now(); sauver(); afficher(); alert("Photo d'accueil changée ! Clients voient la nouvelle."); }; r.readAsDataURL(f); }
+function exporterSauvegarde(){ let data={site:site, habits:habits, laitConfig:laitConfig, assurances:assurances, destinations:destinations, commandesLait:commandesLait, demandesAss:demandesAss, demandesBillet:demandesBillet, avis:avisClients}; let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}); let url=URL.createObjectURL(blob); let a=document.createElement('a'); a.href=url; a.download="vava-sauvegarde-"+new Date().toISOString().split('T')[0]+".json"; a.click(); }
+
+function afficher(){
+  document.getElementById('vavaPhoto').src=urlAvecVersion(site.photo, site.photoUpdatedAt);
+  document.getElementById('vavaNomAffiche').innerHTML=site.nom+" 🛍️";
+  document.getElementById('vavaSloganAffiche').innerText=site.slogan;
+  document.getElementById('vavaWhatsAffiche').innerText="📞 WhatsApp : "+site.whatsAffiche;
+  document.getElementById('accueilTitre').innerText=site.accueilTitre;
+  document.getElementById('accueilHabitsTexte').innerText=site.accueilHabits;
+  document.getElementById('accueilAssTexte').innerText=site.accueilAss;
+  document.getElementById('accueilBilletTexte').innerText=site.accueilBillet;
+  document.getElementById('habitsDescAffiche').innerText=site.habitsDesc;
+  document.getElementById('assuranceDescAffiche').innerText=site.assuranceDesc;
+  document.getElementById('billetDescAffiche').innerText=site.billetDesc;
+  let pv=document.getElementById('previewVavaActuelle'); if(pv) pv.src=urlAvecVersion(site.photo, site.photoUpdatedAt);
+  document.getElementById('countHabits').innerText=habits.length; document.getElementById('countLait').innerText=commandesLait.length; document.getElementById('countAss').innerText=demandesAss.length; document.getElementById('countBillet').innerText=demandesBillet.length;
+
+  document.getElementById('footerSlogan').innerText = site.slogan;
+  document.getElementById('footerWhats').innerText = site.whatsAffiche;
+  let reseauxHtml = "";
+  if(site.facebook) reseauxHtml += `<a href="${site.facebook}" target="_blank" style="background:#1877F2;">📘 Facebook</a>`;
+  if(site.instagram) reseauxHtml += `<a href="${site.instagram}" target="_blank" style="background:#E1306C;">📸 Instagram</a>`;
+  if(site.tiktok) reseauxHtml += `<a href="${site.tiktok}" target="_blank" style="background:black;">🎵 TikTok</a>`;
+  if(site.youtube) reseauxHtml += `<a href="${site.youtube}" target="_blank" style="background:#FF0000;">▶️ YouTube</a>`;
+  if(site.whatsappChannel) reseauxHtml += `<a href="${site.whatsappChannel}" target="_blank" style="background:#25D366;">💬 WhatsApp</a>`;
+  if(site.telAppel) reseauxHtml += `<a href="tel:+229${site.telAppel.replace(/^0/,'')}" style="background:#f59e0b;">📞 Appeler VaVa</a>`;
+  document.getElementById('reseauxVaVa').innerHTML = reseauxHtml || "<p style='font-size:13px;opacity:0.7;'>VaVa va bientôt ajouter ses réseaux ici.</p>";
+
+  let zh=document.getElementById('listeHabits'); zh.innerHTML="";
+  habits.forEach((h,i)=>{ zh.innerHTML+=`<div class="card"><img src="${urlAvecVersion(h.photo,h.updatedAt)}"><h3>${h.nom}</h3><p>${h.desc}</p><p>📏 Tailles : ${h.taille}</p><div class="prix">${h.prix.toLocaleString('fr-FR')} FCFA</div><div class="prix-convert">💱 ${convertirPrix(h.prix)}</div><button class="btn-pink" onclick="commanderHabit(${i})">👗 COMMANDER SUR WHATSAPP</button></div>`; });
+
+  let statut = laitConfig.dispo==="oui" ? `<span class="badge-ok">✅ Disponible aujourd'hui - Petit ${laitConfig.petit} FCFA | Grand ${laitConfig.grand} FCFA | Seau ${laitConfig.seau} FCFA</span>` : `<span class="badge-no">❌ Pas disponible aujourd'hui, reviens demain</span>`;
+  document.getElementById('laitStatut').innerHTML=statut; document.getElementById('accueilLaitDispo').innerHTML=statut;
+  document.getElementById('listeLait').innerHTML=`<div class="card" style="background:#fffbeb;"><h3>🥛 Nos pots</h3><p>Petit pot : <b>${laitConfig.petit} FCFA</b><br>Grand pot : <b>${laitConfig.grand} FCFA</b><br>Grand seau fête : <b>${laitConfig.seau} FCFA</b></p></div>`;
+  document.getElementById('laitTaille').innerHTML=`<option value="Petit pot - ${laitConfig.petit} FCFA">Petit pot - ${laitConfig.petit} FCFA</option><option value="Grand pot - ${laitConfig.grand} FCFA">Grand pot - ${laitConfig.grand} FCFA</option><option value="Grand seau - ${laitConfig.seau} FCFA">Grand seau - ${laitConfig.seau} FCFA</option>`;
+
+  let za=document.getElementById('listeAssurance'); za.innerHTML="";
+  assurances.forEach((a)=>{ za.innerHTML+=`<div class="card"><img src="${urlAvecVersion(a.photo,a.updatedAt)}"><h3>${a.nom}</h3><p>${a.desc}</p><p style="font-weight:bold;color:#0f766e;">${a.prix}</p><button class="btn" style="background:#0f766e;" onclick="voirSection('assurance'); document.getElementById('assType').value='${a.nom}'; window.scrollTo(0,0)">Demander ce devis</button></div>`; });
+  document.getElementById('assType').innerHTML=assurances.map(a=>`<option value="${a.nom}">${a.nom}</option>`).join('');
+
+  document.getElementById('billetDe').innerHTML=villes.map(v=>`<option>${v}</option>`).join('');
+  document.getElementById('billetVers').innerHTML=villes.map(v=>`<option>${v}</option>`).join('');
+  document.getElementById('listeDestinations').innerHTML=destinations.map(d=>`<p>✈️ ${d.nom} - <b>${d.prix}</b></p>`).join('');
+
+  let zAvis=document.getElementById('listeAvis'); let moy=document.getElementById('moyenneAvis');
+  if(avisClients.length===0){ zAvis.innerHTML="<p>Aucun avis. Sois la première !</p>"; moy.innerText="Aucun avis pour le moment"; }
+  else { let tot=0; avisClients.forEach(a=>tot+=a.etoiles); moy.innerText=`⭐ ${(tot/avisClients.length).toFixed(1)} / 5 - ${avisClients.length} avis`; zAvis.innerHTML=""; avisClients.slice().reverse().forEach(a=>{ zAvis.innerHTML+=`<div style="background:#fdf2f8;padding:10px;border-radius:10px;margin-bottom:8px;"><b>${a.nom}</b> - ${"⭐".repeat(a.etoiles)}<br><span style="font-size:12px;">${a.date}</span><p>${a.texte}</p></div>`; }); }
+
+  let gh=document.getElementById('gestionHabits'); if(gh){ gh.innerHTML=""; habits.forEach((h,i)=>{ gh.innerHTML+=`<div style="border:1px solid #eee;padding:10px;border-radius:10px;margin-bottom:8px;"><b>${h.nom}</b> - ${h.prix} FCFA<br><img src="${urlAvecVersion(h.photo,h.updatedAt)}" style="width:100px;height:60px;object-fit:cover;"><br><label class="btn-photo" for="fileH_${i}">📸 Changer photo</label><input type="file" id="fileH_${i}" accept="image/*" style="display:none;" onchange="changerPhotoHabit(this,${i})"><button class="btn-edit" onclick="modifierPrixHabit(${i})">💰 Changer le prix</button><button class="btn-red" onclick="supprimerHabit(${i})">Supprimer</button></div>`; }); }
+  let cl=document.getElementById('listeCommandesLait'); if(cl){ cl.innerHTML=commandesLait.length===0?"<p>Aucune commande lait.</p>":commandesLait.map(c=>`<div class="resa-item"><b>${c.nom}</b> - ${c.tel}<br>🥛 ${c.taille} x ${c.quantite}<br>🚚 ${c.livraison}<br>${c.date}</div>`).join(''); }
+  let da=document.getElementById('listeDemandesAss'); if(da){ da.innerHTML=demandesAss.length===0?"<p>Aucune demande.</p>":demandesAss.map(d=>`<div class="resa-item"><b>${d.nom}</b> - ${d.tel}<br>🛡️ ${d.type}<br>${d.message}<br>${d.date}</div>`).join(''); }
+  let dbb=document.getElementById('listeDemandesBillet'); if(dbb){ dbb.innerHTML=demandesBillet.length===0?"<p>Aucune demande.</p>":demandesBillet.map(d=>`<div class="resa-item"><b>${d.nom}</b> - ${d.tel}<br>✈️ ${d.de} → ${d.vers}<br>📅 ${d.aller} → ${d.retour} - ${d.personnes}</div>`).join(''); }
+  let ga=document.getElementById('gestionAssurance'); if(ga){ ga.innerHTML=""; assurances.forEach((a,i)=>{ ga.innerHTML+=`<div style="border:1px solid #eee;padding:8px;border-radius:8px;margin-bottom:6px;"><b>${a.nom}</b> - ${a.prix}<br><button class="btn-red" onclick="supprimerAssurance(${i})">Supprimer</button></div>`; }); }
+  let gd=document.getElementById('gestionDestinations'); if(gd){ gd.innerHTML=""; destinations.forEach((d,i)=>{ gd.innerHTML+=`<div style="border:1px solid #eee;padding:8px;border-radius:8px;margin-bottom:6px;"><b>${d.nom}</b> - ${d.prix} <button class="btn-red" onclick="supprimerDestination(${i})">Supprimer</button></div>`; }); }
+}
+
+function ecouterFirebase(){
+  db.ref("site").on("value", s=>{ let d=s.val(); if(d&&d.nom){ site=d; afficher(); } });
+  db.ref("habits").on("value", s=>{ let d=s.val(); if(d&&d.length>0){ habits=d; afficher(); } });
+  db.ref("laitConfig").on("value", s=>{ let d=s.val(); if(d){ laitConfig=d; afficher(); } });
+  db.ref("assurances").on("value", s=>{ let d=s.val(); if(d&&d.length>0){ assurances=d; afficher(); } });
+  db.ref("destinations").on("value", s=>{ let d=s.val(); if(d&&d.length>0){ destinations=d; afficher(); } });
+  db.ref("commandesLait").on("value", s=>{ let d=s.val(); if(d){ commandesLait=d; afficher(); } });
+  db.ref("demandesAss").on("value", s=>{ let d=s.val(); if(d){ demandesAss=d; afficher(); } });
+  db.ref("demandesBillet").on("value", s=>{ let d=s.val(); if(d){ demandesBillet=d; afficher(); } });
+  db.ref("avis").on("value", s=>{ let d=s.val(); if(d){ avisClients=d; afficher(); } });
+}
+
+// ===== INSTALLER COMME APPLICATION =====
+let deferredPromptVaVa = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPromptVaVa = e;
+  document.getElementById('installVaVa').style.display = 'block';
+});
+async function installerAppVaVa(){
+  if(deferredPromptVaVa){
+    deferredPromptVaVa.prompt();
+    await deferredPromptVaVa.userChoice;
+    deferredPromptVaVa = null;
+    document.getElementById('installVaVa').style.display = 'none';
+  } else {
+    alert("Sur iPhone : Ouvre avec Safari, clique sur Partager en bas, puis Ajouter à l'écran d'accueil.\nSur Android : Clique sur les 3 points en haut de Chrome, puis Installer l'application.");
+  }
+}
+function fermerInstall(){ document.getElementById('installVaVa').style.display = 'none'; }
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  });
+}
+
+afficher();
+ecouterFirebase();
+</script>
+</body>
+</html>
