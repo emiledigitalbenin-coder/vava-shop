@@ -1,0 +1,24 @@
+{
+  "name": "VaVa - Habits, Lait Caillé, Assurance, Billets",
+  "short_name": "VaVa",
+  "description": "VaVa à Cotonou : Habits, Lait Caillé, Assurance, Billets d'Avion. WhatsApp 0167370443",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#be185d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
