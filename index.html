@@ -201,13 +201,13 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 
 <script>
 const firebaseConfig = {
-  apiKey: "AIzaSyBWbmE5goTF-7xuIdionqX9dNE08_zjR3Q",
-  authDomain: "vava-shop-2a67f.firebaseapp.com",
-  databaseURL: "https://vava-shop-2a67f-default-rtdb.firebaseio.com",
-  projectId: "vava-shop-2a67f",
-  storageBucket: "vava-shop-2a67f.firebasestorage.app",
-  messagingSenderId: "751220042234",
-  appId: "1:751220042234:web:7467e0f8e12afbd25ddc43"
+  apiKey: "__FIREBASE_API_KEY__",
+  authDomain: "__FIREBASE_AUTH_DOMAIN__",
+  databaseURL: "__FIREBASE_DATABASE_URL__",
+  projectId: "__FIREBASE_PROJECT_ID__",
+  storageBucket: "__FIREBASE_STORAGE_BUCKET__",
+  messagingSenderId: "__FIREBASE_SENDER_ID__",
+  appId: "__FIREBASE_APP_ID__"
 };
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
@@ -457,7 +457,6 @@ function ecouterFirebase(){
   db.ref("avis").on("value", s=>{ let d=s.val(); if(d){ avisClients=d; afficher(); } });
 }
 
-// ===== INSTALLER COMME APPLICATION =====
 let deferredPromptVaVa = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
