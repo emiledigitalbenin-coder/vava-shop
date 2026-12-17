@@ -146,7 +146,7 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
     <label>Nom de ta marque</label><input id="editNom" value="VaVa">
     <label>Slogan</label><input id="editSlogan" value="Tout ce qu'il te faut, en un seul endroit">
     <label>WhatsApp affiché</label><input id="editWhatsAppAffiche" value="0167370443">
-    <label>WhatsApp pour les commandes (ex: 229167370443)</label><input id="editWhatsAppLien" value="229167370443">
+    <label>WhatsApp pour les commandes (ex: 2290167370443)</label><input id="editWhatsAppLien" value="2290167370443">
     <label>Titre accueil</label><input id="editAccueilTitre" value="Bienvenue chez VaVa 💖">
     <label>Texte Habits accueil</label><input id="editAccueilHabits" value="Robes, Boubous, Pagnes, Ensembles - Nouveautés chaque semaine">
     <label>Texte Assurance accueil</label><input id="editAccueilAss" value="Santé, Voiture, Voyage, Moto - Protège-toi et ta famille">
@@ -161,7 +161,7 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
     <label>📸 Lien Instagram</label><input id="editInstagram" placeholder="https://instagram.com/...">
     <label>🎵 Lien TikTok</label><input id="editTiktok" placeholder="https://tiktok.com/@...">
     <label>▶️ Lien YouTube</label><input id="editYoutube" placeholder="https://youtube.com/...">
-    <label>💬 Lien WhatsApp Channel / Groupe</label><input id="editWhatsappChannel" placeholder="https://wa.me/229167370443 ou lien groupe">
+    <label>💬 Lien WhatsApp Channel / Groupe</label><input id="editWhatsappChannel" placeholder="https://wa.me/2290167370443 ou lien groupe">
     <label>📞 Numéro pour Appeler directement</label><input id="editTelAppel" placeholder="0167370443">
     <button class="btn-pink" onclick="sauverToutSite()">✅ ENREGISTRER TOUT LE SITE - Clients voient tout de suite</button>
   </div>
@@ -201,13 +201,13 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 
 <script>
 const firebaseConfig = {
-  apiKey: "__FIREBASE_API_KEY__",
-  authDomain: "vava-shop.firebaseapp.com",
-  databaseURL: "https://vava-shop-default-rtdb.firebaseio.com",
-  projectId: "vava-shop",
-  storageBucket: "vava-shop.appspot.com",
-  messagingSenderId: "__FIREBASE_SENDER_ID__",
-  appId: "__FIREBASE_APP_ID__"
+  apiKey: "AIzaSyBWbmE5goTF-7xuIdionqX9dNE08_zjR3Q",
+  authDomain: "vava-shop-2a67f.firebaseapp.com",
+  databaseURL: "https://vava-shop-2a67f-default-rtdb.firebaseio.com",
+  projectId: "vava-shop-2a67f",
+  storageBucket: "vava-shop-2a67f.firebasestorage.app",
+  messagingSenderId: "751220042234",
+  appId: "1:751220042234:web:7467e0f8e12afbd25ddc43"
 };
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
@@ -235,7 +235,7 @@ function convertirPrix(prix){
 
 let site = {
   nom:"VaVa", slogan:"Tout ce qu'il te faut, en un seul endroit",
-  whatsAffiche:"0167370443", whatsLien:"229167370443",
+  whatsAffiche:"0167370443", whatsLien:"2290167370443",
   facebook:"", instagram:"", tiktok:"", youtube:"", whatsappChannel:"", telAppel:"0167370443",
   photo:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=800", photoUpdatedAt:0,
   accueilTitre:"Bienvenue chez VaVa 💖", accueilHabits:"Robes, Boubous, Pagnes, Ensembles - Nouveautés chaque semaine",
@@ -414,7 +414,7 @@ function afficher(){
   if(site.tiktok) reseauxHtml += `<a href="${site.tiktok}" target="_blank" style="background:black;">🎵 TikTok</a>`;
   if(site.youtube) reseauxHtml += `<a href="${site.youtube}" target="_blank" style="background:#FF0000;">▶️ YouTube</a>`;
   if(site.whatsappChannel) reseauxHtml += `<a href="${site.whatsappChannel}" target="_blank" style="background:#25D366;">💬 WhatsApp</a>`;
-  if(site.telAppel) reseauxHtml += `<a href="tel:+229${site.telAppel.replace(/^0/,'')}" style="background:#f59e0b;">📞 Appeler VaVa</a>`;
+  if(site.telAppel) reseauxHtml += `<a href="tel:+229${site.telAppel}" style="background:#f59e0b;">📞 Appeler VaVa</a>`;
   document.getElementById('reseauxVaVa').innerHTML = reseauxHtml || "<p style='font-size:13px;opacity:0.7;'>VaVa va bientôt ajouter ses réseaux ici.</p>";
 
   let zh=document.getElementById('listeHabits'); zh.innerHTML="";
