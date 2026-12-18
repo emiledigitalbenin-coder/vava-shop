@@ -8,18 +8,21 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#fff0f5;color:#222} header{background:#e91e8c;color:#fff;padding:18px;text-align:center;border-radius:0 0 20px 20px} header h1{margin:0;font-size:32px}header h1 span{color:#ffeb3b} header p{margin:6px 0 0} .btn-patron{background:#fff;color:#b3126f;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px} .container{max-width:620px;margin:auto;padding:14px} .top-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0} .top-tabs button{padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:bold;color:#b3126f} .top-tabs button.active{background:#ff9800;color:#fff;border-color:#ff9800} .cat-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px} .cat-tabs button{padding:10px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;white-space:nowrap;cursor:pointer;font-weight:bold;color:#b3126f} .cat-tabs button.active{background:#111;color:#fff} .card{background:#fff;border-radius:14px;overflow:hidden;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)} .card img{width:100%;height:200px;object-fit:cover;background:#ddd;display:block} .card-body{padding:14px}.price{color:#0a7a42;font-weight:bold;font-size:19px;margin:8px 0} .badge{display:inline-block;background:#ffcc00;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold} .btn{background:#e91e8c;color:#fff;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px} .btn-green{background:#0a7a42}.btn-black{background:#111}.btn-red{background:#e74c3c} input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px} label{font-weight:bold;font-size:13px} .box{background:#fff;border-radius:14px;padding:15px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)} .hidden{display:none}.ok{color:#0a7a42;font-weight:bold;text-align:center} .small{text-align:center;color:#777;font-size:13px} h2{color:#b3126f}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#fff0f5;color:#222} header{background:var(--couleur,#e91e8c);color:#fff;padding:18px;text-align:center;border-radius:0 0 20px 20px} header h1{margin:0;font-size:32px}header h1 span{color:#ffeb3b} header p{margin:6px 0 0} .btn-patron{background:#fff;color:#b3126f;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px} .container{max-width:620px;margin:auto;padding:14px} .top-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0} .top-tabs button{padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:bold;color:#b3126f} .top-tabs button.active{background:#ff9800;color:#fff;border-color:#ff9800} .cat-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px} .cat-tabs button{padding:10px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;white-space:nowrap;cursor:pointer;font-weight:bold;color:#b3126f} .cat-tabs button.active{background:#111;color:#fff} .card{background:#fff;border-radius:14px;overflow:hidden;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)} .card img{width:100%;height:200px;object-fit:cover;background:#ddd;display:block} .card-body{padding:14px}.price{color:#0a7a42;font-weight:bold;font-size:19px;margin:8px 0} .badge{display:inline-block;background:#ffcc00;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold} .btn{background:var(--couleur,#e91e8c);color:#fff;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px} .btn-green{background:#0a7a42}.btn-black{background:#111}.btn-red{background:#e74c3c} .btn-grey{background:#666} .btn-orange{background:#ff9800} input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px} label{font-weight:bold;font-size:13px} .box{background:#fff;border-radius:14px;padding:15px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)} .hidden{display:none}.ok{color:#0a7a42;font-weight:bold;text-align:center} .small{text-align:center;color:#777;font-size:13px} h2{color:#b3126f}
 .cover{width:100%;height:180px;object-fit:cover;border-radius:14px;display:block;background:#ddd}
 .socials{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
 .socials a{text-decoration:none;padding:10px 14px;border-radius:20px;font-weight:bold;font-size:14px;color:#fff}
 .s-insta{background:#E1306C}.s-tiktok{background:#111}.s-fb{background:#1877F2}.s-loc{background:#0a7a42}.s-wa{background:#25D366}
+.detail{font-size:13px;color:#555;margin:2px 0}
+.preview{width:100%;height:140px;object-fit:cover;border-radius:10px;display:none;margin-top:6px;background:#eee}
+.btn-file{display:block;text-align:center;background:#fff;border:2px dashed #e91e8c;color:#e91e8c;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;margin:6px 0}
 </style>
 </head>
 <body>
-<header>
-<h1>Va<span>Va</span> 🛍️</h1>
-<p>Tout ce qu'il te faut, en un seul endroit</p>
-<p>📞 WhatsApp : 0167370443</p>
+<header id="headerSite">
+<h1 id="titreSite">Va<span>Va</span> 🛍️</h1>
+<p id="sloganSite">Tout ce qu'il te faut, en un seul endroit</p>
+<p>📞 WhatsApp : <span id="waAffiche">0167370443</span></p>
 <button class="btn-patron" onclick="showPage('patron')">🔐 Espace Patron VaVa</button>
 </header>
 <div class="container">
@@ -28,18 +31,15 @@
 <button onclick="showPage('patron')">🔐 Espace Patron</button>
 </div>
 
-<!-- CLIENT -->
 <div id="pageClient">
-<!-- NOUVEAU : PHOTO + RESEAUX VAVA EN HAUT -->
 <div class="box" id="blocVava" style="padding:0;overflow:hidden">
 <img id="imgCouverture" class="cover" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800" alt="VaVa">
 <div style="padding:14px;text-align:center">
-<h2 style="margin:0">Bienvenue chez VaVa 💖</h2>
-<p class="small" style="margin:6px 0">Suis VaVa sur ses réseaux et viens à la boutique</p>
+<h2 style="margin:0" id="bienvenueSite">Bienvenue chez VaVa 💖</h2>
+<p class="small" style="margin:6px 0" id="sousBienvenue">Suis VaVa sur ses réseaux et viens à la boutique</p>
 <div class="socials" id="socialsClient"></div>
 </div>
 </div>
-
 <div class="cat-tabs">
 <button class="catBtn active" onclick="filtrer('assurance',this)">🛡️ Assurance</button>
 <button class="catBtn" onclick="filtrer('habit',this)">👗 Habits</button>
@@ -50,7 +50,6 @@
 <div id="listeClient">Chargement...</div>
 </div>
 
-<!-- PATRON -->
 <div id="pagePatron" class="hidden">
 <div class="box" id="boxLogin">
 <h2 style="margin:0">🔐 Connexion Patron</h2>
@@ -59,36 +58,61 @@
 <label>Mot de passe</label><input id="loginPass" type="password" placeholder="••••••••">
 <button class="btn" onclick="loginPatron()">🔓 Se connecter</button>
 <p id="msgLogin" class="ok"></p>
+<button class="btn btn-grey" onclick="showPage('client')">❌ Fermer - Retour à la boutique</button>
 </div>
 <div id="boxAjout" class="hidden">
 <div class="box">
-<p style="margin:0">Connectée : <b id="emailConnecte"></b></p>
+<button class="btn btn-grey" onclick="showPage('client')">❌ Fermer Espace Patron - Voir comme un client</button>
+<p style="margin:10px 0 0">Connectée : <b id="emailConnecte"></b></p>
 <button class="btn btn-red" onclick="logoutPatron()">Déconnexion</button>
 <p class="small">Statut : <span id="statut">...</span></p>
 </div>
 
-<!-- NOUVEAU : BLOC MA PAGE VAVA -->
+<!-- NOUVEAU : REGLAGES DU SITE - TOUT EST MODIFIABLE -->
+<div class="box">
+<h2 style="margin:0">⚙️ Réglages du Site - Tout ce que le client voit</h2>
+<p class="small">Tu changes ici, ça change chez les clients en 1 seconde.</p>
+<label>Nom de ta boutique (titre en haut)</label><input id="c_titre" placeholder="Ex: VaVa">
+<label>Slogan - la phrase sous le titre</label><input id="c_slogan" placeholder="Ex: Tout ce qu'il te faut, en un seul endroit">
+<label>Texte de bienvenue</label><input id="c_bienvenue" placeholder="Ex: Bienvenue chez VaVa 💖">
+<label>Petite phrase sous bienvenue</label><input id="c_sousBienvenue" placeholder="Ex: Suis VaVa sur ses réseaux...">
+<label>Numéro WhatsApp - sans + , juste chiffres</label><input id="c_whatsapp" placeholder="Ex: 2290167370443">
+<p class="small">Pour afficher : 0167370443, tu mets 2290167370443. Le 229 c'est le Bénin.</p>
+<label>Couleur principale du site</label>
+<select id="c_couleur">
+<option value="#e91e8c">🌸 Rose VaVa (actuel)</option>
+<option value="#e74c3c">🔴 Rouge</option>
+<option value="#0a7a42">🟢 Vert</option>
+<option value="#1877F2">🔵 Bleu</option>
+<option value="#111111">⚫ Noir</option>
+<option value="#ff9800">🟠 Orange</option>
+<option value="#7b2ff7">🟣 Violet</option>
+</select>
+<button class="btn btn-orange" onclick="sauverConfig()">💾 Enregistrer les Réglages du Site</button>
+<p id="msgConfig" class="ok"></p>
+</div>
+
 <div class="box">
 <h2 style="margin:0">🌸 Ma Page VaVa - Photo + Réseaux + Localisation</h2>
-<p class="small">Tu remplis une fois, tous les clients voient ça en haut de ta page.</p>
-<label>Photo en haut de ta page - lien</label>
-<input id="v_photo" placeholder="https://... ta photo, ton logo">
-<label>Instagram - lien complet</label>
-<input id="v_insta" placeholder="https://instagram.com/vava.benin">
-<label>TikTok - lien complet</label>
-<input id="v_tiktok" placeholder="https://tiktok.com/@vava">
-<label>Facebook - lien complet</label>
-<input id="v_fb" placeholder="https://facebook.com/vava">
-<label>Localisation - lien Google Maps</label>
-<input id="v_loc" placeholder="https://maps.app.goo.gl/... ou https://maps.google.com/...">
-<p class="small">Pour avoir le lien Maps : Ouvre Google Maps > Cherche ta boutique > Partager > Copier le lien</p>
-<button class="btn btn-green" onclick="sauverInfosVava()">💾 Enregistrer Ma Page - Les clients voient tout de suite</button>
+<p class="small">Photo = depuis ta galerie. Réseaux = tu colles les liens.</p>
+<label>Photo en haut de ta page - depuis ta galerie</label>
+<label class="btn-file" for="v_photo_file">📸 Choisir une photo dans ma galerie</label>
+<input id="v_photo_file" type="file" accept="image/*" style="display:none" onchange="choisirPhotoCouverture(event)">
+<img id="previewCouverture" class="preview">
+<label>Ou colle un lien photo si tu préfères</label><input id="v_photo" placeholder="https://... (optionnel)">
+<label>Instagram - colle le lien</label><input id="v_insta" placeholder="https://instagram.com/vava.benin">
+<label>TikTok - colle le lien</label><input id="v_tiktok" placeholder="https://tiktok.com/@vava">
+<label>Facebook - colle le lien</label><input id="v_fb" placeholder="https://facebook.com/vava">
+<label>Localisation - colle le lien Google Maps</label><input id="v_loc" placeholder="https://maps.app.goo.gl/...">
+<button class="btn btn-green" onclick="sauverInfosVava()">💾 Enregistrer Ma Page</button>
 <p id="msgInfos" class="ok"></p>
 </div>
 
 <div class="box">
+<h2 style="margin:0" id="titreFormProduit">➕ Ajouter un produit</h2>
+<p class="small" id="texteEdit" style="display:none;color:#e91e8c;font-weight:bold">✏️ Tu modifies un produit. Clique sur Enregistrer pour valider, ou Annuler pour arrêter.</p>
 <label>Catégorie</label>
-<select id="p_categorie">
+<select id="p_categorie" onchange="changerFormulaire()">
 <option value="assurance">🛡️ Assurance</option>
 <option value="habit">👗 Habit</option>
 <option value="lait">🥛 Lait Caillé</option>
@@ -96,13 +120,50 @@
 </select>
 <label>Nom</label><input id="p_nom" placeholder="Ex: Assurance Moto">
 <label>Prix en FCFA</label><input id="p_prix" type="number" placeholder="Ex: 14200">
-<label>Description</label><input id="p_desc" placeholder="Ex: Pour 1 an, Cotonou">
-<label>Photo - lien</label><input id="p_photo" placeholder="https://...">
-<button class="btn" onclick="ajouterProduit()">➕ Ajouter - Les clients voient tout de suite</button>
+<div id="champs_assurance">
+<label>Durée</label>
+<select id="a_duree"><option value="1 an">1 an</option><option value="6 mois">6 mois</option><option value="3 mois">3 mois</option></select>
+<label>Puissance / Type</label>
+<select id="a_puissance"><option value="Moto Zémidjan">Moto Zémidjan</option><option value="Tricycle / Keke">Tricycle / Keke</option><option value="Voiture 7 à 11 CV">Voiture 7 à 11 CV</option><option value="Voiture 12 à 14 CV">Voiture 12 à 14 CV</option></select>
+</div>
+<div id="champs_habit" class="hidden">
+<label>Taille</label>
+<select id="h_taille"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="Toutes tailles S M L XL">Toutes tailles S M L XL</option></select>
+<label>Couleur</label><input id="h_couleur" placeholder="Ex: Rouge, Wax multicolore">
+</div>
+<div id="champs_lait" class="hidden">
+<label>Format</label>
+<select id="l_format"><option value="Petit Pot">Petit Pot</option><option value="Grand Pot - 1 Litre">Grand Pot - 1 Litre</option><option value="Avec Degue">Avec Degue</option></select>
+<label>Disponibilité</label>
+<select id="l_dispo"><option value="Disponible aujourd'hui - Frais">Disponible aujourd'hui - Frais</option><option value="Disponible demain">Disponible demain</option><option value="Sur commande">Sur commande</option></select>
+</div>
+<div id="champs_billet" class="hidden">
+<label>Départ</label><input id="b_depart" placeholder="Ex: Cotonou">
+<label>Arrivée</label><input id="b_arrivee" placeholder="Ex: Paris">
+<label>Date du voyage</label>
+<select id="b_date_mode" onchange="changerDateBillet()">
+<option value="client">📅 Date à choisir par le client</option>
+<option value="fixe">📌 Date fixe - VaVa choisit</option>
+</select>
+<div id="zone_date_fixe" class="hidden"><input id="b_date" type="date"></div>
+<p class="small" id="texte_date_billet">Le client dira sa date dans WhatsApp quand il commande.</p>
+<label>Type de billet</label>
+<select id="b_type"><option value="Aller simple">Aller simple</option><option value="Aller-retour">Aller-retour</option></select>
+</div>
+<label>Description - en plus (optionnel)</label><input id="p_desc" placeholder="Ex: Pour 1 an, Cotonou">
+<label>Photo du produit - depuis ta galerie</label>
+<label class="btn-file" for="p_photo_file">📸 Choisir photo dans ma galerie</label>
+<input id="p_photo_file" type="file" accept="image/*" style="display:none" onchange="choisirPhotoProduit(event)">
+<img id="previewProduit" class="preview">
+<label>Ou colle un lien photo si tu préfères</label><input id="p_photo" placeholder="https://... (optionnel)">
+<button class="btn" id="btnAjouter" onclick="ajouterProduit()">➕ Ajouter - Les clients voient tout de suite</button>
+<button class="btn btn-grey" id="btnAnnulerEdit" style="display:none" onclick="annulerEdit()">❌ Annuler la modification</button>
 <p id="msgPatron" class="ok"></p>
 </div>
-<div class="box"><h3 style="margin:0">Gérer</h3><div id="listePatron"></div>
+
+<div class="box"><h3 style="margin:0">Gérer - Modifier ou Supprimer</h3><div id="listePatron"></div>
 <button class="btn btn-black" onclick="remettreDefaut()">🔄 Remettre tous les produits VaVa</button>
+<button class="btn btn-grey" onclick="showPage('client')">❌ Fermer Espace Patron</button>
 </div>
 </div>
 </div>
@@ -122,28 +183,79 @@ firebase.initializeApp(firebaseConfig);
 var db = firebase.database();
 var refProduits = db.ref("produits");
 var refInfos = db.ref("infosVava");
+var refConfig = db.ref("configVava");
 var NUM_WHATSAPP = "2290167370443";
+var configSite = {titre:"VaVa", slogan:"Tout ce qu'il te faut, en un seul endroit", bienvenue:"Bienvenue chez VaVa 💖", sousBienvenue:"Suis VaVa sur ses réseaux et viens à la boutique", whatsapp:"2290167370443", couleur:"#e91e8c"};
+var editKey = null;
 
 var defaut = [
-  {ncat:"assurance", nom:"Assurance Moto", prix:14200, desc:"Pour moto Zémidjan - 1 an - Cotonou", photo:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800"},
-  {ncat:"assurance", nom:"Assurance Tricycle", prix:21150, desc:"Pour tricycle / Keke - 1 an", photo:"https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=800"},
-  {ncat:"assurance", nom:"Assurance Voiture 7 à 11 CV", prix:56800, desc:"Petite voiture blanche - 1 an", photo:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"},
-  {ncat:"assurance", nom:"Assurance Voiture 12 à 14 CV", prix:66300, desc:"Grande voiture noire / SUV - 1 an", photo:"https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800"},
-  {ncat:"habit", nom:"Robe Wax Femme", prix:15000, desc:"Robe en Wax - Taille S M L XL", photo:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"},
-  {ncat:"habit", nom:"Boubou Homme", prix:20000, desc:"Boubou complet - Cotonou", photo:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800"},
-  {ncat:"lait", nom:"Lait Caillé - Petit Pot", prix:1000, desc:"Lait caillé frais - Fait maison - Cotonou", photo:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800"},
-  {ncat:"lait", nom:"Lait Caillé - Grand Pot", prix:2000, desc:"Lait caillé frais - Pour famille - 1 Litre", photo:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800"},
-  {ncat:"lait", nom:"Lait Caillé + Degue", prix:2500, desc:"Lait caillé avec degue - Très frais", photo:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"},
-  {ncat:"billet", nom:"Billet Cotonou - Paris", prix:350000, desc:"Aller simple - Aide disponible", photo:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800"},
-  {ncat:"billet", nom:"Billet Cotonou - Abidjan", prix:120000, desc:"Aller-retour - Départ rapide", photo:"https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=800"}
+  {ncat:"assurance", nom:"Assurance Moto", prix:14200, desc:"Pour moto Zémidjan - 1 an - Cotonou", extra:"⏳ Durée: 1 an | 🚗 Type: Moto Zémidjan", photo:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800"},
+  {ncat:"assurance", nom:"Assurance Tricycle", prix:21150, desc:"Pour tricycle / Keke - 1 an", extra:"⏳ Durée: 1 an | 🚗 Type: Tricycle / Keke", photo:"https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=800"},
+  {ncat:"assurance", nom:"Assurance Voiture 7 à 11 CV", prix:56800, desc:"Petite voiture blanche - 1 an", extra:"⏳ Durée: 1 an | 🚗 Type: Voiture 7 à 11 CV", photo:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"},
+  {ncat:"assurance", nom:"Assurance Voiture 12 à 14 CV", prix:66300, desc:"Grande voiture noire / SUV - 1 an", extra:"⏳ Durée: 1 an | 🚗 Type: Voiture 12 à 14 CV", photo:"https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800"},
+  {ncat:"habit", nom:"Robe Wax Femme", prix:15000, desc:"Robe en Wax", extra:"📏 Taille: Toutes tailles S M L XL | 🎨 Couleur: Wax multicolore", photo:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"},
+  {ncat:"habit", nom:"Boubou Homme", prix:20000, desc:"Boubou complet - Cotonou", extra:"📏 Taille: L | 🎨 Couleur: Blanc", photo:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800"},
+  {ncat:"lait", nom:"Lait Caillé - Petit Pot", prix:1000, desc:"Lait caillé frais - Fait maison", extra:"🥛 Format: Petit Pot | ✅ Disponible aujourd'hui - Frais", photo:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800"},
+  {ncat:"lait", nom:"Lait Caillé - Grand Pot", prix:2000, desc:"Pour famille - 1 Litre", extra:"🥛 Format: Grand Pot - 1 Litre | ✅ Disponible aujourd'hui - Frais", photo:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800"},
+  {ncat:"lait", nom:"Lait Caillé + Degue", prix:2500, desc:"Avec degue - Très frais", extra:"🥛 Format: Avec Degue | ✅ Disponible aujourd'hui - Frais", photo:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"},
+  {ncat:"billet", nom:"Billet Cotonou - Paris", prix:350000, desc:"Aide disponible", extra:"✈️ Cotonou → Paris | 📅 Date: Le client choisit | 🎫 Aller simple", photo:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800"},
+  {ncat:"billet", nom:"Billet Cotonou - Abidjan", prix:120000, desc:"Départ rapide", extra:"✈️ Cotonou → Abidjan | 📅 Date: Le client choisit | 🎫 Aller-retour", photo:"https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=800"}
 ];
 
 var produits=[];
 var filtreActuel="assurance";
 var infosVava = {photo:"", insta:"", tiktok:"", fb:"", loc:""};
+var photoProduitChoisie = "";
+var photoCouvertureChoisie = "";
 
-function securiser(texte){
-  return String(texte || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function securiser(texte){ return String(texte || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+function choisirPhotoProduit(event){
+  var file = event.target.files[0];
+  if(!file) return;
+  if(file.size > 900000){ alert("Photo trop grande. Choisis une photo plus petite, moins de 1 Mo."); return; }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    photoProduitChoisie = e.target.result;
+    var img = document.getElementById("previewProduit");
+    img.src = photoProduitChoisie;
+    img.style.display = "block";
+    document.getElementById("p_photo").value = "";
+  };
+  reader.readAsDataURL(file);
+}
+function choisirPhotoCouverture(event){
+  var file = event.target.files[0];
+  if(!file) return;
+  if(file.size > 900000){ alert("Photo trop grande. Choisis une photo plus petite, moins de 1 Mo."); return; }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    photoCouvertureChoisie = e.target.result;
+    var img = document.getElementById("previewCouverture");
+    img.src = photoCouvertureChoisie;
+    img.style.display = "block";
+    document.getElementById("v_photo").value = "";
+  };
+  reader.readAsDataURL(file);
+}
+function changerDateBillet(){
+  var mode = document.getElementById("b_date_mode").value;
+  document.getElementById("zone_date_fixe").classList.toggle("hidden", mode!=="fixe");
+  document.getElementById("texte_date_billet").innerText = mode==="client" ? "Le client dira sa date dans WhatsApp quand il commande." : "VaVa choisit une date fixe pour ce vol.";
+}
+function changerFormulaire(){
+  var cat = document.getElementById("p_categorie").value;
+  document.getElementById("champs_assurance").classList.toggle("hidden", cat!=="assurance");
+  document.getElementById("champs_habit").classList.toggle("hidden", cat!=="habit");
+  document.getElementById("champs_lait").classList.toggle("hidden", cat!=="lait");
+  document.getElementById("champs_billet").classList.toggle("hidden", cat!=="billet");
+  var nom = document.getElementById("p_nom");
+  var prix = document.getElementById("p_prix");
+  var desc = document.getElementById("p_desc");
+  if(cat==="assurance"){ nom.placeholder="Ex: Assurance Moto"; prix.placeholder="Ex: 14200"; desc.placeholder="Ex: Pour 1 an, Cotonou"; }
+  if(cat==="habit"){ nom.placeholder="Ex: Robe Wax Femme"; prix.placeholder="Ex: 15000"; desc.placeholder="Ex: Robe en Wax, très jolie"; }
+  if(cat==="lait"){ nom.placeholder="Ex: Lait Caillé"; prix.placeholder="Ex: 1000"; desc.placeholder="Ex: Fait maison, très frais"; }
+  if(cat==="billet"){ nom.placeholder="Ex: Billet Cotonou - Paris"; prix.placeholder="Ex: 350000"; desc.placeholder="Ex: Aide disponible"; }
 }
 
 firebase.auth().onAuthStateChanged(function(user){
@@ -177,7 +289,6 @@ function photoDefaut(cat){
   return "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800";
 }
 function emoji(cat){ return cat==="habit"?"👗":cat==="lait"?"🥛":cat==="billet"?"✈️":"🛡️"; }
-
 function loginPatron(){
   var email=document.getElementById("loginEmail").value.trim();
   var pass=document.getElementById("loginPass").value;
@@ -187,24 +298,21 @@ function loginPatron(){
 }
 function logoutPatron(){ firebase.auth().signOut(); }
 
-// SYNCHRO PRODUITS - VaVa -> Client en temps réel
 refProduits.on("value", function(snapshot){
   var data=snapshot.val();
   if(!data){ produits=[]; afficher(); return; }
   produits=[];
-  Object.keys(data).forEach(function(key){
-    var p=data[key]; p._key=key; produits.push(p);
-  });
+  Object.keys(data).forEach(function(key){ var p=data[key]; p._key=key; produits.push(p); });
   afficher();
 });
 
-// NOUVEAU : SYNCHRO INFOS VAVA - Photo + Réseaux + Localisation
 refInfos.on("value", function(snapshot){
   var data=snapshot.val() || {};
   infosVava = data;
-  // Remplit le formulaire patron automatiquement avec les valeurs déjà enregistrées
   if(document.getElementById("v_photo")) {
-    document.getElementById("v_photo").value = data.photo || "";
+    if(data.photo && data.photo.indexOf("data:image")!==0){
+      document.getElementById("v_photo").value = data.photo || "";
+    }
     document.getElementById("v_insta").value = data.insta || "";
     document.getElementById("v_tiktok").value = data.tiktok || "";
     document.getElementById("v_fb").value = data.fb || "";
@@ -213,13 +321,55 @@ refInfos.on("value", function(snapshot){
   afficherInfosVava();
 });
 
-function afficherInfosVava(){
-  // Photo en haut
-  var img = document.getElementById("imgCouverture");
-  if(img && infosVava.photo){
-    img.src = infosVava.photo;
+// NOUVEAU : REGLAGES DU SITE EN TEMPS REEL
+refConfig.on("value", function(snapshot){
+  var data = snapshot.val();
+  if(data){
+    configSite = data;
+    NUM_WHATSAPP = data.whatsapp || NUM_WHATSAPP;
+    // Applique tout de suite chez le client
+    document.getElementById("titreSite").innerHTML = securiser(data.titre || "VaVa") + " 🛍️";
+    document.getElementById("sloganSite").innerText = data.slogan || "";
+    document.getElementById("bienvenueSite").innerText = data.bienvenue || "";
+    document.getElementById("sousBienvenue").innerText = data.sousBienvenue || "";
+    // Affiche le numéro en format 0167370443
+    var wa = data.whatsapp || "2290167370443";
+    var waAffiche = wa.startsWith("229") ? "0" + wa.slice(3) : wa;
+    document.getElementById("waAffiche").innerText = waAffiche;
+    document.documentElement.style.setProperty("--couleur", data.couleur || "#e91e8c");
+    document.title = (data.titre || "VaVa") + " - Tout ce qu'il te faut";
+    // Remplit le formulaire patron
+    if(document.getElementById("c_titre")){
+      document.getElementById("c_titre").value = data.titre || "";
+      document.getElementById("c_slogan").value = data.slogan || "";
+      document.getElementById("c_bienvenue").value = data.bienvenue || "";
+      document.getElementById("c_sousBienvenue").value = data.sousBienvenue || "";
+      document.getElementById("c_whatsapp").value = data.whatsapp || "";
+      document.getElementById("c_couleur").value = data.couleur || "#e91e8c";
+    }
   }
-  // Boutons réseaux
+  afficherInfosVava();
+});
+
+function sauverConfig(){
+  if(!firebase.auth().currentUser){ alert("❌ Connecte-toi d'abord !"); return; }
+  var data = {
+    titre: document.getElementById("c_titre").value.trim() || "VaVa",
+    slogan: document.getElementById("c_slogan").value.trim(),
+    bienvenue: document.getElementById("c_bienvenue").value.trim(),
+    sousBienvenue: document.getElementById("c_sousBienvenue").value.trim(),
+    whatsapp: document.getElementById("c_whatsapp").value.trim() || "2290167370443",
+    couleur: document.getElementById("c_couleur").value
+  };
+  refConfig.set(data, function(err){
+    if(err) alert("❌ "+err.message);
+    else { document.getElementById("msgConfig").innerText="✅ Réglages enregistrés ! Tous les clients voient le nouveau titre, slogan et couleur."; alert("✅ Site mis à jour !"); }
+  });
+}
+
+function afficherInfosVava(){
+  var img = document.getElementById("imgCouverture");
+  if(img && infosVava.photo){ img.src = infosVava.photo; }
   var zone = document.getElementById("socialsClient");
   if(!zone) return;
   var html = "";
@@ -233,8 +383,9 @@ function afficherInfosVava(){
 
 function sauverInfosVava(){
   if(!firebase.auth().currentUser){ alert("❌ Connecte-toi d'abord !"); return; }
+  var photoFinale = photoCouvertureChoisie || document.getElementById("v_photo").value.trim();
   var data = {
-    photo: document.getElementById("v_photo").value.trim(),
+    photo: photoFinale,
     insta: document.getElementById("v_insta").value.trim(),
     tiktok: document.getElementById("v_tiktok").value.trim(),
     fb: document.getElementById("v_fb").value.trim(),
@@ -242,10 +393,7 @@ function sauverInfosVava(){
   };
   refInfos.set(data, function(err){
     if(err) alert("❌ "+err.message);
-    else {
-      document.getElementById("msgInfos").innerText = "✅ Enregistré ! Tous les clients voient ta photo et tes réseaux.";
-      alert("✅ Ta page est à jour !");
-    }
+    else { document.getElementById("msgInfos").innerText = "✅ Enregistré ! Tous les clients voient ta photo et tes réseaux."; alert("✅ Ta page est à jour !"); photoCouvertureChoisie=""; }
   });
 }
 
@@ -258,14 +406,59 @@ function afficher(){
     var photo=p.photo?p.photo:photoDefaut(p.ncat);
     var nomSafe = securiser(p.nom);
     var descSafe = securiser(p.desc);
-    html+='<div class="card"><img src="'+photo+'" onerror="this.src=\''+photoDefaut(p.ncat)+'\'"><div class="card-body"><h3>'+emoji(p.ncat)+' '+nomSafe+'</h3><p>'+descSafe+'</p><div class="price">'+Number(p.prix).toLocaleString()+' F CFA</div><span class="badge">✅ Disponible - VaVa Bénin</span><button class="btn btn-green" onclick="commander(\''+nomSafe.replace(/'/g,"")+'\',\''+p.prix+'\')">💬 Commander sur WhatsApp</button></div></div>';
+    var extraSafe = securiser(p.extra || "");
+    var estBillet = p.ncat==="billet";
+    var btnTexte = estBillet ? "💬 Commander - Je choisis ma date" : "💬 Commander sur WhatsApp";
+    html+='<div class="card"><img src="'+photo+'" onerror="this.src=\''+photoDefaut(p.ncat)+'\'"><div class="card-body"><h3>'+emoji(p.ncat)+' '+nomSafe+'</h3><p>'+descSafe+'</p>'+(extraSafe ? '<p class="detail">'+extraSafe+'</p>' : '')+'<div class="price">'+Number(p.prix).toLocaleString()+' F CFA</div><span class="badge">✅ Disponible - VaVa Bénin</span><button class="btn btn-green" onclick="commander(\''+nomSafe.replace(/'/g,"")+'\',\''+p.prix+'\',\''+p.ncat+'\',\''+extraSafe.replace(/'/g,"")+'\')">'+btnTexte+'</button></div></div>';
   });
   document.getElementById("listeClient").innerHTML=html;
   var htmlP="";
   produits.forEach(function(p){
-    htmlP+='<div style="border-bottom:1px solid #eee;padding:10px 0;display:flex;justify-content:space-between;align-items:center"><div><b>'+emoji(p.ncat)+' '+securiser(p.nom)+'</b><br><span style="color:#0a7a42;font-weight:bold">'+Number(p.prix).toLocaleString()+' F</span></div><button onclick="supprimer(\''+p._key+'\')" style="background:#e74c3c;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer">🗑️</button></div>';
+    htmlP+='<div style="border-bottom:1px solid #eee;padding:10px 0;display:flex;justify-content:space-between;align-items:center"><div><b>'+emoji(p.ncat)+' '+securiser(p.nom)+'</b><br><span style="color:#0a7a42;font-weight:bold">'+Number(p.prix).toLocaleString()+' F</span></div><div style="display:flex;gap:6px"><button onclick="modifierProduit(\''+p._key+'\')" style="background:#ff9800;color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer">✏️ Modifier</button><button onclick="supprimer(\''+p._key+'\')" style="background:#e74c3c;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer">🗑️</button></div></div>';
   });
   document.getElementById("listePatron").innerHTML=htmlP||"Aucun produit.";
+}
+
+// NOUVEAU : MODIFIER UN PRODUIT
+function modifierProduit(key){
+  var p = produits.find(function(x){ return x._key===key; });
+  if(!p) return;
+  editKey = key;
+  document.getElementById("p_categorie").value = p.ncat;
+  changerFormulaire();
+  document.getElementById("p_nom").value = p.nom || "";
+  document.getElementById("p_prix").value = p.prix || "";
+  document.getElementById("p_desc").value = p.desc || "";
+  // Photo
+  if(p.photo && p.photo.indexOf("data:image")!==0){
+    document.getElementById("p_photo").value = p.photo;
+  } else {
+    photoProduitChoisie = p.photo || "";
+    var img = document.getElementById("previewProduit");
+    if(photoProduitChoisie){ img.src = photoProduitChoisie; img.style.display="block"; }
+  }
+  // On essaie de remettre les détails, si on les retrouve dans extra
+  // Pour simplifier, VaVa peut re-choisir Taille, Couleur, etc. si elle veut
+  document.getElementById("titreFormProduit").innerText = "✏️ Modifier : " + p.nom;
+  document.getElementById("texteEdit").style.display = "block";
+  document.getElementById("btnAjouter").innerText = "💾 Enregistrer la modification";
+  document.getElementById("btnAnnulerEdit").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+  // Va en haut du formulaire pour que VaVa voie
+  document.getElementById("pagePatron").scrollIntoView();
+}
+function annulerEdit(){
+  editKey = null;
+  document.getElementById("p_nom").value="";
+  document.getElementById("p_prix").value="";
+  document.getElementById("p_desc").value="";
+  document.getElementById("p_photo").value="";
+  document.getElementById("previewProduit").style.display="none";
+  photoProduitChoisie="";
+  document.getElementById("titreFormProduit").innerText="➕ Ajouter un produit";
+  document.getElementById("texteEdit").style.display="none";
+  document.getElementById("btnAjouter").innerText="➕ Ajouter - Les clients voient tout de suite";
+  document.getElementById("btnAnnulerEdit").style.display="none";
 }
 
 function ajouterProduit(){
@@ -275,19 +468,55 @@ function ajouterProduit(){
   var prix=document.getElementById("p_prix").value;
   var desc=document.getElementById("p_desc").value.trim();
   var photo=document.getElementById("p_photo").value.trim();
+  if(photoProduitChoisie) photo = photoProduitChoisie;
   if(!nom||!prix){ alert("Mets nom + prix"); return; }
   if(Number(prix) <= 0){ alert("Le prix doit être plus que 0"); return; }
-  refProduits.push({ncat:cat,nom:nom,prix:Number(prix),desc:desc,photo:photo}, function(err){
-    if(err) alert("❌ "+err.message);
-    else{
-      document.getElementById("p_nom").value="";
-      document.getElementById("p_prix").value="";
-      document.getElementById("p_desc").value="";
-      document.getElementById("p_photo").value="";
-      document.getElementById("msgPatron").innerText="✅ Ajouté ! Tous les clients le voient.";
-      alert("✅ Ajouté : "+nom);
+  var extra = "";
+  if(cat==="assurance"){
+    extra = "⏳ Durée: " + document.getElementById("a_duree").value + " | 🚗 Type: " + document.getElementById("a_puissance").value;
+  }
+  if(cat==="habit"){
+    extra = "📏 Taille: " + document.getElementById("h_taille").value + " | 🎨 Couleur: " + document.getElementById("h_couleur").value;
+  }
+  if(cat==="lait"){
+    extra = "🥛 Format: " + document.getElementById("l_format").value + " | ✅ " + document.getElementById("l_dispo").value;
+  }
+  if(cat==="billet"){
+    if(!document.getElementById("b_depart").value || !document.getElementById("b_arrivee").value){
+      alert("Pour un billet, mets Départ et Arrivée"); return;
     }
-  });
+    var mode = document.getElementById("b_date_mode").value;
+    var dateTexte = "Le client choisit";
+    if(mode==="fixe"){ dateTexte = document.getElementById("b_date").value || "À confirmer"; }
+    extra = "✈️ " + document.getElementById("b_depart").value + " → " + document.getElementById("b_arrivee").value + " | 📅 Date: " + dateTexte + " | 🎫 " + document.getElementById("b_type").value;
+  }
+  var dataProduit = {ncat:cat,nom:nom,prix:Number(prix),desc:desc,extra:extra,photo:photo};
+  if(editKey){
+    // MODE MODIFICATION : on met à jour le produit existant
+    refProduits.child(editKey).set(dataProduit, function(err){
+      if(err) alert("❌ "+err.message);
+      else { alert("✅ Modifié : "+nom); annulerEdit(); document.getElementById("msgPatron").innerText="✅ Modifié ! Tous les clients voient la nouvelle version."; }
+    });
+  } else {
+    // MODE AJOUT : nouveau produit
+    refProduits.push(dataProduit, function(err){
+      if(err) alert("❌ "+err.message);
+      else{
+        document.getElementById("p_nom").value="";
+        document.getElementById("p_prix").value="";
+        document.getElementById("p_desc").value="";
+        document.getElementById("p_photo").value="";
+        document.getElementById("p_photo_file").value="";
+        document.getElementById("previewProduit").style.display="none";
+        photoProduitChoisie="";
+        if(document.getElementById("h_couleur")) document.getElementById("h_couleur").value="";
+        if(document.getElementById("b_depart")) document.getElementById("b_depart").value="";
+        if(document.getElementById("b_arrivee")) document.getElementById("b_arrivee").value="";
+        document.getElementById("msgPatron").innerText="✅ Ajouté ! Tous les clients le voient.";
+        alert("✅ Ajouté : "+nom);
+      }
+    });
+  }
 }
 function supprimer(key){
   if(!firebase.auth().currentUser){ alert("Connecte-toi d'abord !"); return; }
@@ -303,10 +532,15 @@ function remettreDefaut(){
     });
   }
 }
-function commander(nom,prix){
+function commander(nom,prix,ncat,extra){
   var msg="Bonjour VaVa, je veux : "+nom+" à "+prix+" F. C'est disponible ?";
+  if(ncat==="billet"){
+    msg="Bonjour VaVa, je veux : "+nom+" à "+prix+" F. "+(extra||"")+" . Je veux partir le : _____ / _____ / _____ . C'est disponible pour cette date ?";
+  }
   window.open("https://wa.me/"+NUM_WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 }
+changerFormulaire();
+changerDateBillet();
 afficher();
 </script>
 </body>
