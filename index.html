@@ -232,6 +232,39 @@ function convertirPrix(prix){
   let naira = Math.round(prix/0.38).toLocaleString('fr-FR');
   return `≈ ${naira} ₦ | ≈ ${euro} € | ≈ ${dollar} $`;
 }
+function nettoyerWhats(){
+  let n = (site.whatsLien || "").toString().replace(/\D/g,"");
+  if(n.startsWith("229")) return n;
+  if(n.startsWith("0")) n = n.substring(1);
+  if(n.length === 10) return "229" + n;
+  return n || "2290167370443";
+}
+function compresserImage(file, callback){
+  let reader = new FileReader();
+  reader.onload = function(e){
+    let img = new Image();
+    img.onload = function(){
+      let canvas = document.createElement('canvas');
+      let max = 800;
+      let ratio = Math.min(max / img.width, max / img.height, 1);
+      canvas.width = Math.max(1, Math.round(img.width * ratio));
+      canvas.height = Math.max(1, Math.round(img.height * ratio));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      callback(canvas.toDataURL('image/jpeg', 0.7));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function choisirAssurance(nom){
+  voirSection('assurance');
+  setTimeout(function(){
+    let sel = document.getElementById('assType');
+    if(sel) sel.value = nom;
+    let n = document.getElementById('assNom');
+    if(n) n.focus();
+  }, 100);
+}
 
 let site = {
   nom:"VaVa", slogan:"Tout ce qu'il te faut, en un seul endroit",
@@ -273,12 +306,15 @@ function sauver(){
   localStorage.setItem('vava_demandesAss', JSON.stringify(demandesAss));
   localStorage.setItem('vava_demandesBillet', JSON.stringify(demandesBillet));
   localStorage.setItem('vava_avis', JSON.stringify(avisClients));
-  try{
-    db.ref("site").set(site); db.ref("habits").set(habits); db.ref("laitConfig").set(laitConfig);
-    db.ref("assurances").set(assurances); db.ref("destinations").set(destinations);
-    db.ref("commandesLait").set(commandesLait); db.ref("demandesAss").set(demandesAss);
-    db.ref("demandesBillet").set(demandesBillet); db.ref("avis").set(avisClients);
-  }catch(e){}
+  db.ref("site").set(site).catch(e=>alert("Erreur Firebase : "+e.message));
+  db.ref("habits").set(habits).catch(e=>alert("Photo trop grosse ou règle Firebase : "+e.message));
+  db.ref("laitConfig").set(laitConfig).catch(()=>{});
+  db.ref("assurances").set(assurances).catch(()=>{});
+  db.ref("destinations").set(destinations).catch(()=>{});
+  db.ref("commandesLait").set(commandesLait).catch(()=>{});
+  db.ref("demandesAss").set(demandesAss).catch(()=>{});
+  db.ref("demandesBillet").set(demandesBillet).catch(()=>{});
+  db.ref("avis").set(avisClients).catch(()=>{});
 }
 
 function sauverToutSite(){
@@ -335,9 +371,9 @@ function commanderHabit(i){
   let nom = prompt("Ton nom ?"); if(!nom) return;
   let tel = prompt("Ton numéro WhatsApp ?"); if(!tel) return;
   let msg = `Bonjour ${site.nom} 🛍️\nJe veux commander :\n👗 ${h.nom}\n💰 Prix : ${h.prix} FCFA\n📏 Taille : ${h.taille}\n👤 Nom : ${nom}\n📞 Tel : ${tel}`;
-  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${nettoyerWhats()}?text=${encodeURIComponent(msg)}`,'_blank');
 }
-function lirePhotoHabit(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ photoTempHabit=e.target.result; document.getElementById('previewPhoto').src=photoTempHabit; document.getElementById('previewPhoto').style.display="block"; document.getElementById('newHabitPhoto').value="Photo galerie choisie ✅"; }; r.readAsDataURL(f); }
+function lirePhotoHabit(input){ let f=input.files[0]; if(!f) return; compresserImage(f, function(data){ photoTempHabit=data; document.getElementById('previewPhoto').src=data; document.getElementById('previewPhoto').style.display="block"; document.getElementById('newHabitPhoto').value="Photo galerie choisie ✅"; }); }
 function ajouterHabit(){
   let nom=document.getElementById('newHabitNom').value.trim(); let prix=parseInt(document.getElementById('newHabitPrix').value); let taille=document.getElementById('newHabitTaille').value; let photo=document.getElementById('newHabitPhoto').value; let desc=document.getElementById('newHabitDesc').value;
   let finale = photoTempHabit ? photoTempHabit : photo;
@@ -346,7 +382,7 @@ function ajouterHabit(){
   sauver(); afficher(); alert("Habit ajouté ! Clients voient tout de suite.");
   document.getElementById('newHabitNom').value=""; document.getElementById('newHabitPrix').value=""; document.getElementById('newHabitPhoto').value=""; document.getElementById('newHabitDesc').value=""; photoTempHabit=""; document.getElementById('previewPhoto').style.display="none";
 }
-function changerPhotoHabit(input,i){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ habits[i].photo=e.target.result; habits[i].updatedAt=Date.now(); sauver(); afficher(); alert("Photo changée ! Tous voient la nouvelle."); }; r.readAsDataURL(f); }
+function changerPhotoHabit(input,i){ let f=input.files[0]; if(!f) return; compresserImage(f, function(data){ habits[i].photo=data; habits[i].updatedAt=Date.now(); sauver(); afficher(); alert("Photo changée ! Tous voient la nouvelle."); }); }
 function modifierPrixHabit(i){ let nouveau = prompt("Nouveau prix pour "+habits[i].nom+" ?", habits[i].prix); if(!nouveau) return; habits[i].prix=parseInt(nouveau); habits[i].updatedAt=Date.now(); sauver(); afficher(); alert("Prix changé ! Clients voient le nouveau prix."); }
 function supprimerHabit(i){ if(confirm("Supprimer cet habit ?")){ habits.splice(i,1); sauver(); afficher(); } }
 
@@ -355,12 +391,12 @@ function commanderLait(){
   if(!nom||!tel){ alert("Mets ton nom et ton numéro"); return; }
   commandesLait.push({nom:nom, tel:tel, quantite:q, taille:taille, livraison:liv, date:new Date().toLocaleString('fr-FR')}); sauver(); afficher();
   let msg=`Bonjour ${site.nom} 🥛\nJe veux du Lait Caillé :\n👤 Nom : ${nom}\n📞 Tel : ${tel}\n🥛 ${taille}\n🔢 Quantité : ${q}\n🚚 ${liv}`;
-  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${nettoyerWhats()}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 function sauverLaitConfig(){ laitConfig.dispo=document.getElementById('laitDispoSelect').value; laitConfig.petit=parseInt(document.getElementById('laitPetitPrix').value)||500; laitConfig.grand=parseInt(document.getElementById('laitGrandPrix').value)||1000; laitConfig.seau=parseInt(document.getElementById('laitSeauPrix').value)||5000; laitConfig.updatedAt=Date.now(); sauver(); afficher(); alert("Prix Lait Caillé mis à jour ! Clients voient le nouveau prix."); }
 function effacerCommandesLait(){ if(confirm("Effacer les commandes lait ?")){ commandesLait=[]; sauver(); afficher(); } }
 
-function lirePhotoAss(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ photoTempAss=e.target.result; document.getElementById('previewAssPhoto').src=photoTempAss; document.getElementById('previewAssPhoto').style.display="block"; document.getElementById('newAssPhoto').value="Photo choisie ✅"; }; r.readAsDataURL(f); }
+function lirePhotoAss(input){ let f=input.files[0]; if(!f) return; compresserImage(f, function(data){ photoTempAss=data; document.getElementById('previewAssPhoto').src=data; document.getElementById('previewAssPhoto').style.display="block"; document.getElementById('newAssPhoto').value="Photo choisie ✅"; }); }
 function ajouterAssurance(){
   let nom=document.getElementById('newAssNom').value.trim(); let prix=document.getElementById('newAssPrix').value.trim(); let photo=document.getElementById('newAssPhoto').value; let desc=document.getElementById('newAssDesc').value;
   let finale = photoTempAss ? photoTempAss : (photo || "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600");
@@ -372,9 +408,10 @@ function supprimerAssurance(i){ if(confirm("Supprimer cette assurance ?")){ assu
 function demanderAssurance(){
   let nom=document.getElementById('assNom').value.trim(); let tel=document.getElementById('assTel').value.trim(); let type=document.getElementById('assType').value; let msgTxt=document.getElementById('assMessage').value;
   if(!nom||!tel){ alert("Mets ton nom et ton numéro"); return; }
+  if(!type){ alert("Choisis une assurance dans la liste"); return; }
   demandesAss.push({nom:nom, tel:tel, type:type, message:msgTxt, date:new Date().toLocaleString('fr-FR')}); sauver(); afficher();
   let msg=`Bonjour ${site.nom} 🛡️\nJe veux une assurance :\n👤 Nom : ${nom}\n📞 Tel : ${tel}\n🛡️ Type : ${type}\n💬 ${msgTxt}`;
-  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${nettoyerWhats()}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
 function ajouterDestination(){ let nom=document.getElementById('newDestNom').value.trim(); let prix=document.getElementById('newDestPrix').value.trim(); if(!nom||!prix){ alert("Mets destination et prix"); return; } destinations.push({nom:nom, prix:prix}); sauver(); afficher(); alert("Destination ajoutée ! Clients voient tout de suite."); document.getElementById('newDestNom').value=""; document.getElementById('newDestPrix').value=""; }
@@ -384,11 +421,11 @@ function demanderBillet(){
   if(!nom||!tel||!aller){ alert("Mets ton nom, ton numéro et ta date aller"); return; }
   demandesBillet.push({de:de, vers:vers, nom:nom, tel:tel, aller:aller, retour:retour, personnes:pers, date:new Date().toLocaleString('fr-FR')}); sauver(); afficher();
   let msg=`Bonjour ${site.nom} ✈️\nJe veux un billet :\n✈️ ${de} → ${vers}\n👤 Nom : ${nom}\n📞 Tel : ${tel}\n📅 Aller : ${aller}\n📅 Retour : ${retour}\n👨‍👩‍👧 Personnes : ${pers}`;
-  window.open(`https://wa.me/${site.whatsLien}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${nettoyerWhats()}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
 function ajouterAvis(){ let nom=document.getElementById('avisNom').value.trim(); let etoiles=parseInt(document.getElementById('avisEtoiles').value); let texte=document.getElementById('avisTexte').value.trim(); if(!nom||!texte){ alert("Mets ton nom et ton avis"); return; } avisClients.push({nom:nom, etoiles:etoiles, texte:texte, date:new Date().toLocaleDateString('fr-FR')}); sauver(); afficher(); document.getElementById('avisNom').value=""; document.getElementById('avisTexte').value=""; alert("Merci !"); }
-function changerPhotoVava(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ site.photo=e.target.result; site.photoUpdatedAt=Date.now(); sauver(); afficher(); alert("Photo d'accueil changée ! Clients voient la nouvelle."); }; r.readAsDataURL(f); }
+function changerPhotoVava(input){ let f=input.files[0]; if(!f) return; compresserImage(f, function(data){ site.photo=data; site.photoUpdatedAt=Date.now(); sauver(); afficher(); alert("Photo d'accueil changée ! Clients voient la nouvelle."); }); }
 function exporterSauvegarde(){ let data={site:site, habits:habits, laitConfig:laitConfig, assurances:assurances, destinations:destinations, commandesLait:commandesLait, demandesAss:demandesAss, demandesBillet:demandesBillet, avis:avisClients}; let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}); let url=URL.createObjectURL(blob); let a=document.createElement('a'); a.href=url; a.download="vava-sauvegarde-"+new Date().toISOString().split('T')[0]+".json"; a.click(); }
 
 function afficher(){
@@ -423,15 +460,38 @@ function afficher(){
   let statut = laitConfig.dispo==="oui" ? `<span class="badge-ok">✅ Disponible aujourd'hui - Petit ${laitConfig.petit} FCFA | Grand ${laitConfig.grand} FCFA | Seau ${laitConfig.seau} FCFA</span>` : `<span class="badge-no">❌ Pas disponible aujourd'hui, reviens demain</span>`;
   document.getElementById('laitStatut').innerHTML=statut; document.getElementById('accueilLaitDispo').innerHTML=statut;
   document.getElementById('listeLait').innerHTML=`<div class="card" style="background:#fffbeb;"><h3>🥛 Nos pots</h3><p>Petit pot : <b>${laitConfig.petit} FCFA</b><br>Grand pot : <b>${laitConfig.grand} FCFA</b><br>Grand seau fête : <b>${laitConfig.seau} FCFA</b></p></div>`;
-  document.getElementById('laitTaille').innerHTML=`<option value="Petit pot - ${laitConfig.petit} FCFA">Petit pot - ${laitConfig.petit} FCFA</option><option value="Grand pot - ${laitConfig.grand} FCFA">Grand pot - ${laitConfig.grand} FCFA</option><option value="Grand seau - ${laitConfig.seau} FCFA">Grand seau - ${laitConfig.seau} FCFA</option>`;
 
   let za=document.getElementById('listeAssurance'); za.innerHTML="";
-  assurances.forEach((a)=>{ za.innerHTML+=`<div class="card"><img src="${urlAvecVersion(a.photo,a.updatedAt)}"><h3>${a.nom}</h3><p>${a.desc}</p><p style="font-weight:bold;color:#0f766e;">${a.prix}</p><button class="btn" style="background:#0f766e;" onclick="voirSection('assurance'); document.getElementById('assType').value='${a.nom}'; window.scrollTo(0,0)">Demander ce devis</button></div>`; });
-  document.getElementById('assType').innerHTML=assurances.map(a=>`<option value="${a.nom}">${a.nom}</option>`).join('');
+  assurances.forEach((a)=>{ za.innerHTML+=`<div class="card"><img src="${urlAvecVersion(a.photo,a.updatedAt)}"><h3>${a.nom}</h3><p>${a.desc}</p><p style="font-weight:bold;color:#0f766e;">${a.prix}</p><button class="btn" style="background:#0f766e;" onclick="choisirAssurance('${a.nom.replace(/'/g,"\\'")}')">Demander ce devis</button></div>`; });
 
   document.getElementById('billetDe').innerHTML=villes.map(v=>`<option>${v}</option>`).join('');
-  document.getElementById('billetVers').innerHTML=villes.map(v=>`<option>${v}</option>`).join('');
   document.getElementById('listeDestinations').innerHTML=destinations.map(d=>`<p>✈️ ${d.nom} - <b>${d.prix}</b></p>`).join('');
+
+  // FIX LISTES : on garde le choix, on ne reconstruit que si vide
+  let assChoisi = document.getElementById('assType').value;
+  let deChoisi = document.getElementById('billetDe').value;
+  let versChoisi = document.getElementById('billetVers').value;
+  let laitChoisi = document.getElementById('laitTaille').value;
+  if(document.getElementById('assType').options.length === 0){
+    document.getElementById('assType').innerHTML = assurances.map(a=>`<option value="${a.nom}">${a.nom}</option>`).join('');
+  } else {
+    // Si une nouvelle assurance a été ajoutée, on met à jour sans effacer le choix
+    let nomsActuels = Array.from(document.getElementById('assType').options).map(o=>o.value).join(',');
+    let nomsNouveaux = assurances.map(a=>a.nom).join(',');
+    if(nomsActuels !== nomsNouveaux){
+      document.getElementById('assType').innerHTML = assurances.map(a=>`<option value="${a.nom}">${a.nom}</option>`).join('');
+    }
+  }
+  if(document.getElementById('billetVers').options.length === 0){
+    document.getElementById('billetVers').innerHTML = villes.map(v=>`<option>${v}</option>`).join('');
+  }
+  if(document.getElementById('laitTaille').options.length === 0){
+    document.getElementById('laitTaille').innerHTML = `<option value="Petit pot - ${laitConfig.petit} FCFA">Petit pot - ${laitConfig.petit} FCFA</option><option value="Grand pot - ${laitConfig.grand} FCFA">Grand pot - ${laitConfig.grand} FCFA</option><option value="Grand seau - ${laitConfig.seau} FCFA">Grand seau - ${laitConfig.seau} FCFA</option>`;
+  }
+  if(assChoisi) document.getElementById('assType').value = assChoisi;
+  if(deChoisi) document.getElementById('billetDe').value = deChoisi;
+  if(versChoisi) document.getElementById('billetVers').value = versChoisi;
+  if(laitChoisi) document.getElementById('laitTaille').value = laitChoisi;
 
   let zAvis=document.getElementById('listeAvis'); let moy=document.getElementById('moyenneAvis');
   if(avisClients.length===0){ zAvis.innerHTML="<p>Aucun avis. Sois la première !</p>"; moy.innerText="Aucun avis pour le moment"; }
