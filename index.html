@@ -334,7 +334,7 @@ refConfig.on("value", function(snapshot){
     document.getElementById("sousBienvenue").innerText = data.sousBienvenue || "";
     // Affiche le numéro en format 0167370443
     var wa = data.whatsapp || "2290167370443";
-    var waAffiche = wa.startsWith("229") ? "0" + wa.slice(3) : wa;
+    var waAffiche = wa.startsWith("229") ? wa.slice(3) : wa;
     document.getElementById("waAffiche").innerText = waAffiche;
     document.documentElement.style.setProperty("--couleur", data.couleur || "#e91e8c");
     document.title = (data.titre || "VaVa") + " - Tout ce qu'il te faut";
