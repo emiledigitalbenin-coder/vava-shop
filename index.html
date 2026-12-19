@@ -68,7 +68,6 @@
 <p class="small">Statut : <span id="statut">...</span></p>
 </div>
 
-<!-- NOUVEAU : REGLAGES DU SITE - TOUT EST MODIFIABLE -->
 <div class="box">
 <h2 style="margin:0">⚙️ Réglages du Site - Tout ce que le client voit</h2>
 <p class="small">Tu changes ici, ça change chez les clients en 1 seconde.</p>
@@ -124,7 +123,13 @@
 <label>Durée</label>
 <select id="a_duree"><option value="1 an">1 an</option><option value="6 mois">6 mois</option><option value="3 mois">3 mois</option></select>
 <label>Puissance / Type</label>
-<select id="a_puissance"><option value="Moto Zémidjan">Moto Zémidjan</option><option value="Tricycle / Keke">Tricycle / Keke</option><option value="Voiture 7 à 11 CV">Voiture 7 à 11 CV</option><option value="Voiture 12 à 14 CV">Voiture 12 à 14 CV</option></select>
+<select id="a_puissance" onchange="remplirPrixAssurance()">
+<option value="Moto">Moto</option>
+<option value="Tricycle / Keke">Tricycle / Keke</option>
+<option value="Voiture 7 à 11 CV">Voiture 7 à 11 CV</option>
+<option value="Voiture 12 à 14 CV">Voiture 12 à 14 CV</option>
+<option value="Assurance Famille">👨‍👩‍👧‍👦 Assurance Famille - Toute la famille</option>
+</select>
 </div>
 <div id="champs_habit" class="hidden">
 <label>Taille</label>
@@ -189,10 +194,11 @@ var configSite = {titre:"VaVa", slogan:"Tout ce qu'il te faut, en un seul endroi
 var editKey = null;
 
 var defaut = [
-  {ncat:"assurance", nom:"Assurance Moto", prix:14200, desc:"Pour moto Zémidjan - 1 an - Cotonou", extra:"⏳ Durée: 1 an | 🚗 Type: Moto Zémidjan", photo:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800"},
+  {ncat:"assurance", nom:"Assurance Moto", prix:14200, desc:"Pour moto - 1 an - Cotonou", extra:"⏳ Durée: 1 an | 🚗 Type: Moto", photo:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800"},
   {ncat:"assurance", nom:"Assurance Tricycle", prix:21150, desc:"Pour tricycle / Keke - 1 an", extra:"⏳ Durée: 1 an | 🚗 Type: Tricycle / Keke", photo:"https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=800"},
   {ncat:"assurance", nom:"Assurance Voiture 7 à 11 CV", prix:56800, desc:"Petite voiture blanche - 1 an", extra:"⏳ Durée: 1 an | 🚗 Type: Voiture 7 à 11 CV", photo:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"},
   {ncat:"assurance", nom:"Assurance Voiture 12 à 14 CV", prix:66300, desc:"Grande voiture noire / SUV - 1 an", extra:"⏳ Durée: 1 an | 🚗 Type: Voiture 12 à 14 CV", photo:"https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800"},
+  {ncat:"assurance", nom:"Assurance Famille", prix:600000, desc:"Pour toute la famille - 1 an - Cotonou", extra:"⏳ Durée: 1 an | 🚗 Type: Assurance Famille", photo:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800"},
   {ncat:"habit", nom:"Robe Wax Femme", prix:15000, desc:"Robe en Wax", extra:"📏 Taille: Toutes tailles S M L XL | 🎨 Couleur: Wax multicolore", photo:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"},
   {ncat:"habit", nom:"Boubou Homme", prix:20000, desc:"Boubou complet - Cotonou", extra:"📏 Taille: L | 🎨 Couleur: Blanc", photo:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800"},
   {ncat:"lait", nom:"Lait Caillé - Petit Pot", prix:1000, desc:"Lait caillé frais - Fait maison", extra:"🥛 Format: Petit Pot | ✅ Disponible aujourd'hui - Frais", photo:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800"},
@@ -256,6 +262,15 @@ function changerFormulaire(){
   if(cat==="habit"){ nom.placeholder="Ex: Robe Wax Femme"; prix.placeholder="Ex: 15000"; desc.placeholder="Ex: Robe en Wax, très jolie"; }
   if(cat==="lait"){ nom.placeholder="Ex: Lait Caillé"; prix.placeholder="Ex: 1000"; desc.placeholder="Ex: Fait maison, très frais"; }
   if(cat==="billet"){ nom.placeholder="Ex: Billet Cotonou - Paris"; prix.placeholder="Ex: 350000"; desc.placeholder="Ex: Aide disponible"; }
+}
+function remplirPrixAssurance(){
+  var type = document.getElementById("a_puissance").value;
+  var prixInput = document.getElementById("p_prix");
+  if(type === "Moto") prixInput.value = 14200;
+  if(type === "Tricycle / Keke") prixInput.value = 21150;
+  if(type === "Voiture 7 à 11 CV") prixInput.value = 56800;
+  if(type === "Voiture 12 à 14 CV") prixInput.value = 66300;
+  if(type === "Assurance Famille") prixInput.value = 600000;
 }
 
 firebase.auth().onAuthStateChanged(function(user){
@@ -321,24 +336,21 @@ refInfos.on("value", function(snapshot){
   afficherInfosVava();
 });
 
-// NOUVEAU : REGLAGES DU SITE EN TEMPS REEL
 refConfig.on("value", function(snapshot){
   var data = snapshot.val();
   if(data){
     configSite = data;
     NUM_WHATSAPP = data.whatsapp || NUM_WHATSAPP;
-    // Applique tout de suite chez le client
     document.getElementById("titreSite").innerHTML = securiser(data.titre || "VaVa") + " 🛍️";
     document.getElementById("sloganSite").innerText = data.slogan || "";
     document.getElementById("bienvenueSite").innerText = data.bienvenue || "";
     document.getElementById("sousBienvenue").innerText = data.sousBienvenue || "";
-    // Affiche le numéro en format 0167370443
     var wa = data.whatsapp || "2290167370443";
+    // CORRECTION DU 0 EN TROP : on enlève 229, on garde le reste qui commence déjà par 0
     var waAffiche = wa.startsWith("229") ? wa.slice(3) : wa;
     document.getElementById("waAffiche").innerText = waAffiche;
     document.documentElement.style.setProperty("--couleur", data.couleur || "#e91e8c");
     document.title = (data.titre || "VaVa") + " - Tout ce qu'il te faut";
-    // Remplit le formulaire patron
     if(document.getElementById("c_titre")){
       document.getElementById("c_titre").value = data.titre || "";
       document.getElementById("c_slogan").value = data.slogan || "";
@@ -419,7 +431,6 @@ function afficher(){
   document.getElementById("listePatron").innerHTML=htmlP||"Aucun produit.";
 }
 
-// NOUVEAU : MODIFIER UN PRODUIT
 function modifierProduit(key){
   var p = produits.find(function(x){ return x._key===key; });
   if(!p) return;
@@ -429,7 +440,6 @@ function modifierProduit(key){
   document.getElementById("p_nom").value = p.nom || "";
   document.getElementById("p_prix").value = p.prix || "";
   document.getElementById("p_desc").value = p.desc || "";
-  // Photo
   if(p.photo && p.photo.indexOf("data:image")!==0){
     document.getElementById("p_photo").value = p.photo;
   } else {
@@ -437,14 +447,11 @@ function modifierProduit(key){
     var img = document.getElementById("previewProduit");
     if(photoProduitChoisie){ img.src = photoProduitChoisie; img.style.display="block"; }
   }
-  // On essaie de remettre les détails, si on les retrouve dans extra
-  // Pour simplifier, VaVa peut re-choisir Taille, Couleur, etc. si elle veut
   document.getElementById("titreFormProduit").innerText = "✏️ Modifier : " + p.nom;
   document.getElementById("texteEdit").style.display = "block";
   document.getElementById("btnAjouter").innerText = "💾 Enregistrer la modification";
   document.getElementById("btnAnnulerEdit").style.display = "block";
   window.scrollTo({top:0, behavior:"smooth"});
-  // Va en haut du formulaire pour que VaVa voie
   document.getElementById("pagePatron").scrollIntoView();
 }
 function annulerEdit(){
@@ -492,13 +499,11 @@ function ajouterProduit(){
   }
   var dataProduit = {ncat:cat,nom:nom,prix:Number(prix),desc:desc,extra:extra,photo:photo};
   if(editKey){
-    // MODE MODIFICATION : on met à jour le produit existant
     refProduits.child(editKey).set(dataProduit, function(err){
       if(err) alert("❌ "+err.message);
       else { alert("✅ Modifié : "+nom); annulerEdit(); document.getElementById("msgPatron").innerText="✅ Modifié ! Tous les clients voient la nouvelle version."; }
     });
   } else {
-    // MODE AJOUT : nouveau produit
     refProduits.push(dataProduit, function(err){
       if(err) alert("❌ "+err.message);
       else{
